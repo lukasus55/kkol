@@ -1,0 +1,48 @@
+.season-2027 {
+  --color-bg-100: #ffffff;
+  --color-bg-150: #ffffff;
+  --color-bg-200: #f4f4f5;
+  --color-bg-300: #e4e4e7;
+  --color-bg-400: #d4d4d8;
+  --color-bg-500: #a1a1aa;
+  --color-bg-600: #71717a;
+
+  --color-stroke: #e4e4e7;
+  --color-stroke-subtle: #d4d4d8;
+
+  --color-text-900: #111318;
+  --color-text-700: #3f3f46;
+  --color-text-500: #71717a;
+
+  --color-accent-400: #52525b;
+  --color-accent-500: #111318;
+  --color-accent-600: #000000;
+
+  background-color: var(--color-bg-150);
+  color: var(--color-text-900);
+  color-scheme: light;
+}
+
+.season-2027 ul.list-disc {
+  list-style-type: disc;
+}
+
+.season-2027-scrollspy {
+  scroll-target-group: auto;
+}
+
+.season-2027-scrollspy .scrollspy-indicator {
+  opacity: 0;
+  background-color: var(--color-text-900);
+}
+
+.season-2027-scrollspy:not([data-jumping="true"]) a:is(:target-current, .target-current),
+.season-2027-scrollspy[data-jumping="true"] a[data-active="true"] {
+  color: var(--color-text-900);
+  font-weight: 600;
+}
+
+.season-2027-scrollspy:not([data-jumping="true"]) a:is(:target-current, .target-current) .scrollspy-indicator,
+.season-2027-scrollspy[data-jumping="true"] a[data-active="true"] .scrollspy-indicator {
+  opacity: 1;
+}
