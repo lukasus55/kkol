@@ -59,8 +59,352 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     slug: 'monopoly-f1',
     name: 'Monopoly F1',
     order: 3,
-    available: false,
-    tagline: 'Wyścig na planszy',
+    available: true,
+    tagline: '',
+    heroImage: {
+      src: '/img/2027/games/monopolyf1/thumbnail.jpg',
+      alt: 'Plansza oraz elementy gry Monopoly Formula 1',
+    },
+    sections: [
+      {
+        id: 'format-i-punktacja',
+        title: 'Format i punktacja',
+        timestamp: '00:00',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Format rozgrywki',
+                text: 'Rozgrywa się 1 partię do momentu ukończenia 2 okrążeń na torze Monopoly Grand Prix™ lub wyeliminowania 3 zawodników.',
+              },
+              {
+                label: 'Punktacja sezonowa',
+                text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce – 4 pkt, 4. miejsce – 1 pkt).',
+              },
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Zasada turniejowa: 2 okrążenia (modyfikacja)',
+            items: [
+              {
+                text: 'W standardowej instrukcji gra kończy się po 1 okrążeniu toru Monopoly Grand Prix™. W Sezonie 2027 wyścig trwa do ukończenia 2 pełnych okrążeń (lub wyeliminowania 3 graczy).',
+              },
+            ],
+          },
+          {
+            type: 'subheading',
+            text: 'Dwa sposoby na zwycięstwo (według instrukcji)',
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                label: "Drivers' Championship",
+                text: 'Gracz, który jako pierwszy ukończy wymagane okrążenia (w sezonie 2027: 2 okrążenia) i przekroczy linię mety na torze Monopoly Grand Prix™, kończy grę i zdobywa tytuł Mistrza Świata Kierowców.',
+              },
+              {
+                label: "Constructors' Championship",
+                text: 'Po zakończeniu gry każdy gracz pobiera z Banku punkty za posiadane karty Wyścigu (podwójnie za pełny zestaw kolorystyczny) i sumuje wszystkie swoje punkty. Zwycięzca klasyfikacji punktowej zdobywa tytuł Mistrza Świata Konstruktorów.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'przygotowanie',
+        title: 'Przygotowanie do gry',
+        timestamp: '00:40',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Bankier i punkty startowe',
+                text: 'Należy wybrać jedną osobę pełniącą rolę Bankiera (odpowiada za punkty oraz karty Wyścigu w Banku; własne punkty musi trzymać osobno). Każdy gracz otrzymuje z Banku 300 punktów: 5 × 50 oraz 5 × 10.',
+              },
+              {
+                label: 'Talie i kości',
+                text: 'Karty Kierowcy oraz karty Bolidu należy potasować i położyć awersem do dołu na wyznaczonych polach na środku planszy. Obie kości (czerwoną i białą kość F1®) kładzie się obok planszy.',
+              },
+              {
+                label: 'Zespoły i pionki',
+                text: 'Każdy gracz wybiera jeden z 11 zespołów, kładzie przed sobą jego matę awersem do góry, ustawia pionek-bolid na polu START, a kask kierowcy na linii startowej wewnętrznego toru Monopoly Grand Prix™. Nieużywane elementy odkłada się do pudełka.',
+              },
+              {
+                label: 'Karty Pit Stopu i kolejność startu',
+                text: 'Każdy gracz rzuca czerwoną kością. Osoba z najwyższym wynikiem jako pierwsza wybiera jedną kartę Pit Stopu i kładzie ją na czerwono-żółtym pasku swojej maty; kolejni gracze wybierają zgodnie z ruchem wskazówek zegara (w lewo). Gracz wybierający kartę Pit Stopu jako ostatni otrzymuje pole position i rozpoczyna pierwszą turę.',
+              },
+            ],
+          },
+        ],
+        visuals: [
+          {
+            id: 'mf1-board',
+            label: 'Plansza i tor Grand Prix',
+            caption: 'Plansza główna z wewnętrznym torem Monopoly Grand Prix™.',
+            src: '/img/2027/games/monopolyf1/board.webp',
+            alt: 'Plansza do gry Monopoly Formula 1 z zewnętrznymi polami i wewnętrznym torem wyścigowym',
+          },
+          {
+            id: 'mf1-pawns',
+            label: 'Pionek-bolid i kask',
+            caption: 'Bolid porusza się po planszy głównej, a kask po torze Grand Prix.',
+            src: '/img/2027/games/monopolyf1/pawns.webp',
+            alt: 'Czerwony metalowy pionek bolidu oraz pionek kasku kierowcy',
+          },
+          {
+            id: 'mf1-dices',
+            label: 'Kość F1® i czerwona kość',
+            caption: 'Biała kość aktywuje zdolności zespołu; czerwona określa ruch.',
+            src: '/img/2027/games/monopolyf1/dices.webp',
+            alt: 'Biała kość z logo F1 oraz czerwona sześcienna kość liczbowa',
+          },
+        ],
+      },
+      {
+        id: 'tura-i-pola-akcji',
+        title: 'Przebieg tury, zdolności zespołów i pola akcji',
+        timestamp: '01:30',
+        blocks: [
+          {
+            type: 'subheading',
+            text: 'Przebieg tury',
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Rzut i ruch',
+                text: 'Gracz rzuca obiema kośćmi i przesuwa pionek-bolid zgodnie z ruchem wskazówek zegara o liczbę pól wyrzuconą na kościach.',
+              },
+              {
+                label: 'Symbol F1® na kości',
+                text: 'Wyrzucenie symbolu F1® pozwala aktywować specjalną zdolność swojego zespołu opisaną na macie (ruch odbywa się o liczbę oczek z czerwonej kości lub zgodnie z zasadą danej zdolności).',
+              },
+              {
+                label: 'Dublety',
+                text: 'Wyrzucenie dubletu daje prawo do ponownego rzutu i kolejnej tury. Trzy dublety wyrzucone z rzędu skutkują natychmiastowym pójściem do Więzienia (bez kończenia trzeciej tury).',
+              },
+            ],
+          },
+          {
+            type: 'subheading',
+            text: 'Pola akcji',
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'START',
+                text: 'Po dotarciu do pola START należy się na nim bezwzględnie zatrzymać (nawet przy większym rzucie kośćmi), pobrać 20 punktów z Banku i wziąć udział w Monopoly Grand Prix™.',
+              },
+              {
+                label: 'Bolid i Kierowca',
+                text: 'Pobiera się pierwszą kartę z wierzchu odpowiedniej talii. Karty oznaczone do zatrzymania kładzie się przed sobą (części z ikoną zębatki z talii Bolid umieszcza się na polach z zębatką na macie zespołu). Pozostałe polecenia wykonuje się od razu, a kartę odkłada na spód talii.',
+              },
+              {
+                label: 'Części na macie zespołu',
+                text: 'Części nie wolno usuwać z maty poza polem Bezpłatny Parking. Jeśli oba miejsca na macie są zajęte, nową część można odłożyć lub zamienić z jedną z posiadanych. Dwie identyczne części na macie podwajają uzyskiwaną premię.',
+              },
+              {
+                label: 'Bezpłatny Parking',
+                text: 'Pozwala usunąć dowolne niepotrzebne części z maty swojego zespołu (odkłada się je na spód talii Bolid).',
+              },
+              {
+                label: 'Odwiedzający / Idź do Więzienia',
+                text: 'Zatrzymanie na polu Odwiedzający nie niesie konsekwencji. Pole Idź do Więzienia przenosi pionek bezpośrednio do Więzienia bez pobierania 20 punktów za START i bez udziału w Grand Prix (w Więzieniu nadal można brać udział w wyścigach-wyzwaniach, pobierać opłaty i wymieniać się).',
+              },
+              {
+                label: 'Wyjście z Więzienia',
+                text: 'Na początku swojej tury gracz ma 3 możliwości: zapłacić 10 punktów do Banku, użyć karty Wyjdź bezpłatnie z Więzienia albo wyrzucić dublet (maksymalnie 3 próby; po 3. nieudanej próbie gracz płaci 10 punktów grzywny i przesuwa się o ostatni wynik).',
+              },
+              {
+                label: 'Kara Przejazdu / Doliczony Czas',
+                text: 'Gracz wpłaca do Banku kwotę podaną na polu (20 lub 10 punktów).',
+              },
+              {
+                label: 'Przyspieszenie',
+                text: 'Po zatrzymaniu na tym polu można przenieść pionek na dowolne pole pomiędzy tym a kolejnym polem Przyspieszenie i rozpatrzyć jego akcję (lub zostać na miejscu).',
+              },
+            ],
+          },
+        ],
+        visuals: [
+          {
+            id: 'mf1-team-ferrari',
+            label: 'Mata zespołu (Ferrari)',
+            caption: 'Opis zdolności zespołu przy wyrzuceniu F1® oraz 2 miejsca na części.',
+            src: '/img/2027/games/monopolyf1/team-ferrari.webp',
+            alt: 'Mata zespołu Scuderia Ferrari HP z opisem zdolności i miejscami na części',
+          },
+          {
+            id: 'mf1-team-alpine',
+            label: 'Mata zespołu (Alpine)',
+            caption: 'Każdy z 11 zespołów ma inną zdolność specjalną na swojej macie.',
+            src: '/img/2027/games/monopolyf1/team-alpine.webp',
+            alt: 'Mata zespołu BWT Alpine Formula One Team z opisem zdolności',
+          },
+          {
+            id: 'mf1-bolid-back',
+            label: 'Talia Bolid (rewers)',
+            caption: 'Talia z ulepszeniami części bolidu oraz akcjami specjalnymi.',
+            src: '/img/2027/games/monopolyf1/bolid-back.webp',
+            alt: 'Rewers karty z talii Bolid',
+          },
+          {
+            id: 'mf1-bolid-front',
+            label: 'Karta Bolid (przykład)',
+            caption: 'Przykładowa karta akcji z talii Bolid.',
+            src: '/img/2027/games/monopolyf1/bolid-front.webp',
+            alt: 'Awers karty Zespół Kliencki z talii Bolid',
+          },
+          {
+            id: 'mf1-kierowca-back',
+            label: 'Talia Kierowca (rewers)',
+            caption: 'Talia kart zdarzeń oraz jednorazowych premii kierowcy.',
+            src: '/img/2027/games/monopolyf1/kierowca-back.webp',
+            alt: 'Rewers karty z talii Kierowca',
+          },
+          {
+            id: 'mf1-kierowca-front',
+            label: 'Karta Kierowca (przykład)',
+            caption: 'Karta zatrzymywana przed sobą do momentu użycia.',
+            src: '/img/2027/games/monopolyf1/kierowca-front.webp',
+            alt: 'Awers karty Przewaga Gospodarza z talii Kierowca',
+          },
+        ],
+      },
+      {
+        id: 'wyscigi-i-wyzwania',
+        title: 'Wyścigi i wyścigi-wyzwania',
+        timestamp: '02:25',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Wyścigi bez właściciela',
+                text: 'Po zatrzymaniu się na wolnym wyścigu gracz może wpłacić do Banku wskazaną kwotę, aby zostać liderem wyścigu i pobrać kartę Wyścigu. Jeśli nie chce lub nie może zapłacić, dowolny rywal może wpłacić do Banku 30 punktów, aby wywołać licytację - chętni rzucają czerwoną kością, a najwyższy wynik zdobywa kartę.',
+              },
+              {
+                label: 'Wyścigi mające lidera (wyzwanie)',
+                text: 'Zamiast płacić czynsz, gracz zatrzymujący się na cudzym polu Wyścigu musi rzucić liderowi wyzwanie. Pretendent bierze czerwoną kość, a lider wyścigu białą kość F1®. Obaj rzucają jednocześnie i dodają premie z części na swojej macie zespołu.',
+              },
+              {
+                label: 'Rozstrzygnięcie wyzwania',
+                text: 'Wygrywa wyższy wynik (wyrzucenie symbolu F1® przez lidera daje mu natychmiastowe zwycięstwo; w przypadku remisu również wygrywa lider). Gdy wygra pretendent, nie płaci opłaty i odbiera kartę Wyścigu (chyba że należy ona do kompletnego zestawu kolorystycznego lidera). Gdy wygra lider, pretendent płaci mu opłatę za wyzwanie z odwrotu karty.',
+              },
+              {
+                label: 'Wyjątek - Montreal i Singapur',
+                text: 'W wyścigach w Montrealu (Kanada) oraz w Singapurze lider rzuca kością F1®, a przy kompletnym zestawie kolorystycznym dodatkowo czerwoną kością - wówczas przegrany płaci dziesięciokrotność sumy wyrzuconych oczek.',
+              },
+              {
+                label: 'Kompletny zestaw kolorystyczny',
+                text: 'Zebranie wszystkich wyścigów w jednym kolorze podwaja opłatę za wyzwanie i chroni karty przed utratą w wyścigach-wyzwaniach.',
+              },
+            ],
+          },
+        ],
+        visuals: [
+          {
+            id: 'mf1-track-challenge',
+            label: 'Karta Wyścigu - wyzwanie',
+            caption: 'Porównanie rzutów kośćmi oraz premii z części podczas wyzwania.',
+            src: '/img/2027/games/monopolyf1/track-challenge.webp',
+            alt: 'Karta Wyścigu Barcelona z zasadą wyścigu-wyzwania',
+          },
+          {
+            id: 'mf1-track-facts',
+            label: 'Karta Wyścigu - opłaty',
+            caption: 'Standardowa i podwojona opłata za wyzwanie oraz dane toru.',
+            src: '/img/2027/games/monopolyf1/track-facts.webp',
+            alt: 'Odwrotna strona karty Wyścigu Barcelona z opłatami za wyzwanie',
+          },
+        ],
+      },
+      {
+        id: 'monopoly-grand-prix',
+        title: 'Monopoly Grand Prix™ i karty Pit Stopu',
+        timestamp: '03:15',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Za każdym razem, gdy gracz dotrze na pole START, pobiera 20 punktów z Banku i rozgrywa ruch swoim kaskiem na wewnętrznym torze Monopoly Grand Prix™. Gracz rzuca obiema kośćmi i przesuwa kask o sumę wyrzuconych oczek; wyrzucenie symbolu F1® przesuwa kask na najbliższe przed nim pole F1®, a następnie o liczbę oczek z czerwonej kości.',
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Karty Pit Stopu',
+                text: 'Każdy gracz może użyć swojej karty Pit Stopu raz na całą grę - zamiar jej użycia należy zgłosić przed rzutem kośćmi. W zależności od sumy oczek na kościach do ruchu dodaje się lub odejmuje pola wskazane na karcie (wynik 1–7: -2 pola, wynik 8–12: +3 pola). Przy wyrzuceniu F1® kask przeskakuje na następne pole F1®, a następnie przesuwa się o wartość z czerwonej kości po zastosowaniu karty Pit Stopu oraz premii z części.',
+              },
+              {
+                label: 'Strefa żółta',
+                text: 'Posiadanie części OPONY POŚREDNIE dodaje +4 pola do ruchu (jeśli ruch zaczyna się lub kończy w tej strefie).',
+              },
+              {
+                label: 'Strefy niebieskie (mokry tor)',
+                text: 'Gracz musi zatrzymać się w tej strefie w bieżącej turze, nawet jeśli kości wskazały większą liczbę pól - chyba że posiada część OPONY DESZCZOWE.',
+              },
+              {
+                label: 'Strefy białe',
+                text: 'Posiadanie części OPONY TWARDE dodaje +4 pola do ruchu.',
+              },
+              {
+                label: 'Strefa czerwona',
+                text: 'Posiadanie części OPONY MIĘKKIE dodaje +4 pola do ruchu.',
+              },
+            ],
+          },
+        ],
+        visuals: [
+          {
+            id: 'mf1-pit-front',
+            label: 'Karta Pit Stopu (awers)',
+            caption: 'Jednorazowy modyfikator ruchu zgłaszany przed rzutem kośćmi.',
+            src: '/img/2027/games/monopolyf1/pit-stop-front.webp',
+            alt: 'Awers czerwonej karty Pit Stop z modyfikatorem rzutu',
+          },
+          {
+            id: 'mf1-pit-back',
+            label: 'Karta Pit Stopu (rewers)',
+            caption: 'Karta przechowywana na czerwono-żółtym pasku maty zespołu.',
+            src: '/img/2027/games/monopolyf1/pit-stop-back.webp',
+            alt: 'Rewers karty Pit Stop z sylwetką bolidu',
+          },
+        ],
+      },
+      {
+        id: 'transakcje-dlugi-koniec',
+        title: 'Transakcje, długi i koniec gry',
+        timestamp: '04:00',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Transakcje i wymiany',
+                text: 'W dowolnym momencie gracze mogą kupować, sprzedawać oraz wymieniać między sobą karty Wyścigu, części Bolidu i karty Wyjdź bezpłatnie z Więzienia. Nie wolno pożyczać punktów innym graczom.',
+              },
+              {
+                label: 'Brak punktów i bankructwo',
+                text: 'Gdy brakuje punktów na opłacenie należności, gracz może sprzedać karty Wyścigu do Banku (za kwotę podaną na planszy) lub sprzedać karty i części rywalom po uzgodnionej cenie. Jeśli nadal nie jest w stanie spłacić długu, odpada z gry.',
+              },
+              {
+                label: 'Przekazanie majątku po odpadnięciu',
+                text: 'Przy długu wobec rywala bankrut oddaje mu wszystkie karty Wyścigu, części i karty wyjścia z Więzienia. Przy długu wobec Banku zwraca karty Wyścigu do Banku (Bankier od razu wystawia je na licytację od 30 punktów za pomocą czerwonej kości), a części i karty wyjścia z Więzienia odkłada na spód odpowiednich talii.',
+              },
+              {
+                label: 'Warunek zakończenia partii',
+                text: 'Gra kończy się natychmiast, gdy jeden z graczy ukończy 2 okrążenia na torze Monopoly Grand Prix™ lub gdy 3 zawodników odpadnie z rozgrywki.',
+              },
+            ],
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'skribbl-io',
