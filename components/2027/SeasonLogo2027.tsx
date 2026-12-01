@@ -5,7 +5,7 @@ interface SeasonLogo2027Props {
   href?: string;
 }
 
-export function SeasonLogo2027({ compact = false, href = '/2027' }: SeasonLogo2027Props) {
+export function SeasonLogo2027({ compact = false, href }: SeasonLogo2027Props) {
   const content = (
     <span
       className={`inline-flex items-center ${

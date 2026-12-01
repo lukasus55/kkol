@@ -62,7 +62,7 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     available: true,
     tagline: '',
     heroImage: {
-      src: '/img/2027/games/monopolyf1/thumbnail.jpg',
+      src: '/img/2027/games/monopolyf1/thumbnail.webp',
       alt: 'Plansza oraz elementy gry Monopoly Formula 1',
     },
     sections: [

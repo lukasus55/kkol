@@ -5,10 +5,13 @@ import { SeasonLogo2027 } from '@/components/2027/SeasonLogo2027';
 
 export default function Season2027Page() {
   return (
-    <main className="w-full max-w-3xl mx-auto px-6 py-14 sm:py-20">
-      <header className="mb-14">
-        <SeasonLogo2027 href="" />
+    <main className="w-full max-w-3xl mx-auto px-6 py-10 sm:py-16">
+      <header className="mb-10">
+        <SeasonLogo2027 compact href="" />
         <h1 className="sr-only">Sezon 2027 - Lista konkurencji</h1>
+        <p className="mt-5 text-sm sm:text-base text-text-700 leading-relaxed max-w-xl">
+          Strona sezonu 2027 jest jeszcze w przygotowaniu, ale możesz już zapoznać się z zasadami wybranych konkurencji z poniższej listy.
+        </p>
       </header>
 
       <section aria-labelledby="games-list-heading">
@@ -19,21 +22,16 @@ export default function Season2027Page() {
           Konkurencje
         </h2>
 
-        <ul className="divide-y divide-bg-300 border-t border-b border-bg-300">
+        <ul>
           {SEASON_2027_GAMES.map((game) => (
             <li key={game.slug}>
               <Link
                 href={`/2027/${game.slug}`}
-                className="group flex items-center justify-between gap-4 py-4 px-2 -mx-2 rounded-md transition-colors hover:bg-bg-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                className="group flex items-center justify-between gap-4 py-1 my-1 px-2 -mx-2 rounded-md transition-colors hover:bg-bg-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
               >
-                <div className="flex items-baseline gap-4 min-w-0">
-                  <span className="text-xs font-normal text-text-500 tabular-nums w-5 shrink-0">
-                    {String(game.order).padStart(2, '0')}
-                  </span>
-                  <span className="text-lg sm:text-xl font-semibold text-text-900 truncate">
-                    {game.name}
-                  </span>
-                </div>
+                <span className="text-lg sm:text-lg font-semibold text-text-900 truncate min-w-0">
+                  {game.name}
+                </span>
 
                 <div className="flex items-center gap-3 shrink-0">
                   <span
