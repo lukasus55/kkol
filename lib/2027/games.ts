@@ -32,6 +32,11 @@ export interface Season2027Game {
   order: number;
   available: boolean;
   tagline: string;
+  videoSrc?: string;
+  heroImage?: {
+    src: string;
+    alt: string;
+  };
   sections?: GameExplainerSection[];
 }
 
@@ -77,6 +82,10 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     order: 6,
     available: true,
     tagline: '',
+    heroImage: {
+      src: '/img/2027/games/uno/thumbnail.jpg',
+      alt: 'Karty UNO i logo gry',
+    },
     sections: [
       {
         id: 'format-i-punktacja',

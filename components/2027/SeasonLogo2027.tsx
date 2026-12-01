@@ -7,26 +7,30 @@ interface SeasonLogo2027Props {
 
 export function SeasonLogo2027({ compact = false, href = '/2027' }: SeasonLogo2027Props) {
   const content = (
-    <span className="inline-flex items-center gap-3.5 group">
+    <span
+      className={`inline-flex items-center ${
+        compact ? 'gap-2.5' : 'gap-3 sm:gap-3.5'
+      }`}
+    >
       <img
         src="/img/2027/Logo.svg"
         alt="Logo Sezonu 2027"
-        className={compact ? 'h-8 w-auto shrink-0' : 'h-12 sm:h-14 w-auto shrink-0'}
+        className={compact ? 'h-7 w-auto shrink-0' : 'h-11 sm:h-12 w-auto shrink-0'}
       />
-      <span className="flex flex-col text-left leading-none">
+      <span className="flex flex-col justify-center text-left">
         <span
-          className={`uppercase tracking-[0.14em] text-text-500 font-semibold ${
-            compact ? 'text-[10px]' : 'text-xs'
+          className={`font-normal text-text-500 leading-tight ${
+            compact ? 'text-[11px]' : 'text-sm sm:text-base'
           }`}
         >
           Karwińska Olimpiada
         </span>
         <span
-          className={`font-extrabold tracking-tight text-text-900 mt-0.5 ${
-            compact ? 'text-lg' : 'text-2xl sm:text-3xl'
+          className={`font-bold tracking-tight text-text-900 leading-none ${
+            compact ? 'text-base mt-0.5' : 'text-2xl sm:text-3xl mt-1'
           }`}
         >
-          SEZON 2027
+          Sezon 2027
         </span>
       </span>
     </span>

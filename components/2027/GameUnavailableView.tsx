@@ -10,8 +10,8 @@ interface GameUnavailableViewProps {
 
 export function GameUnavailableView({ game }: GameUnavailableViewProps) {
   return (
-    <main className="w-full max-w-3xl mx-auto px-6 py-10 sm:py-16">
-      <div className="flex items-center justify-between gap-4 mb-14">
+    <main className="w-full max-w-3xl mx-auto px-6 py-8 sm:py-12">
+      <div className="flex items-center justify-between gap-4 mb-5">
         <Link
           href="/2027"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-text-500 hover:text-text-900 transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900"

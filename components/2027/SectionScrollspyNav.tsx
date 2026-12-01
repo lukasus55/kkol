@@ -128,7 +128,7 @@ export function SectionScrollspyNav({
       data-jumping={isJumping ? 'true' : 'false'}
       className="season-2027-scrollspy flex flex-col gap-1"
     >
-      <span className="text-xs font-semibold uppercase tracking-[0.14em] text-text-500 mb-2">
+      <span className="text-xs font-normal text-text-500 mb-2">
         Spis treści
       </span>
       {sections.map((section) => {

@@ -3,6 +3,7 @@ import type { GameContentBlock, GameExplainerSection } from '@/lib/2027/games';
 interface ExplainerSectionBlockProps {
   section: GameExplainerSection;
   isFirst: boolean;
+  showTimestamp?: boolean;
 }
 
 function renderBlock(block: GameContentBlock, index: number) {
@@ -75,6 +76,7 @@ function renderBlock(block: GameContentBlock, index: number) {
 export function ExplainerSectionBlock({
   section,
   isFirst,
+  showTimestamp = false,
 }: ExplainerSectionBlockProps) {
   return (
     <section
@@ -84,11 +86,13 @@ export function ExplainerSectionBlock({
         isFirst ? 'pb-10' : 'pt-10 pb-10 border-t border-bg-300'
       }`}
     >
-      <span className="text-xs font-semibold text-text-500 tabular-nums">
-        {section.timestamp}
-      </span>
+      {showTimestamp && (
+        <span className="text-xs font-normal text-text-500 tabular-nums">
+          {section.timestamp}
+        </span>
+      )}
 
-      <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-text-900">
+      <h2 className={`${showTimestamp ? 'mt-1' : ''} text-2xl sm:text-3xl font-bold tracking-tight text-text-900`}>
         {section.title}
       </h2>
 
