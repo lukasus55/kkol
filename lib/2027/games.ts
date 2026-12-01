@@ -86,10 +86,19 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
           },
           {
             type: 'callout',
-            title: 'Zasada turniejowa: 2 okrążenia (modyfikacja)',
+            title: 'Zasada turniejowa: 2 okrążenia i remisy (modyfikacje)',
             items: [
               {
+                label: 'Dystans wyścigu',
                 text: 'W standardowej instrukcji gra kończy się po 1 okrążeniu toru Monopoly Grand Prix™. W Sezonie 2027 wyścig trwa do ukończenia 2 pełnych okrążeń (lub wyeliminowania 3 graczy).',
+              },
+              {
+                label: 'Remis przy 1 tytule',
+                text: "Jeżeli dwóch różnych graczy zdobędzie po jednym tytule (jeden Drivers' Championship, a drugi Constructors' Championship), wartość posiadłości nie ma znaczenia - obaj zawodnicy zajmują ex aequo 1. miejsce.",
+              },
+              {
+                label: 'Tiebreakery przy 0 tytułach',
+                text: 'Kolejność i ewentualne remisy wśród graczy bez zdobytego tytułu (0 tytułów) rozstrzyga łączna wartość posiadanych punktów oraz posiadłości (kart Wyścigu).',
               },
             ],
           },
@@ -390,7 +399,7 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
               },
               {
                 label: 'Brak punktów i bankructwo',
-                text: 'Gdy brakuje punktów na opłacenie należności, gracz może sprzedać karty Wyścigu do Banku (za kwotę podaną na planszy) lub sprzedać karty i części rywalom po uzgodnionej cenie. Jeśli nadal nie jest w stanie spłacić długu, odpada z gry.',
+                text: 'Gdy brakuje punktów na opłacenie należności, gracz może sprzedać karty Wyścigu do Banku za połowę ich oryginalnego kosztu (zaokrągloną w górę) albo sprzedać karty i części rywalom po uzgodnionej cenie (również wyższej). Jeśli nadal nie jest w stanie spłacić długu, odpada z gry.',
               },
               {
                 label: 'Przekazanie majątku po odpadnięciu',
@@ -399,6 +408,18 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
               {
                 label: 'Warunek zakończenia partii',
                 text: 'Gra kończy się natychmiast, gdy jeden z graczy ukończy 2 okrążenia na torze Monopoly Grand Prix™ lub gdy 3 zawodników odpadnie z rozgrywki.',
+              },
+            ],
+          },
+          {
+            type: 'callout',
+            title: 'Zasada turniejowa: sprzedaż posiadłości do Banku (modyfikacja)',
+            items: [
+              {
+                text: 'W przeciwieństwie do standardowej instrukcji, w przypadku braku punktów posiadłość (kartę Wyścigu) można sprzedać do Banku jedynie za połowę jej oryginalnego kosztu zaokrągloną w górę - a nie za pełną cenę.',
+              },
+              {
+                text: 'Innemu graczowi można oczywiście sprzedać posiadłość za więcej, po wspólnie uzgodnionej cenie.',
               },
             ],
           },
@@ -451,6 +472,10 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
                 label: 'Punktacja sezonowa',
                 text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce – 4 pkt, 4. miejsce – 1 pkt).',
               },
+              {
+                label: 'Kolejność i osoba rozpoczynająca',
+                text: 'Gracze siadają przy stole w kolejności aktualnego rankingu KKOL (1., 2., 3., 4. miejsce). Pierwszą partię rozpoczyna osoba z 1. miejscem w rankingu, a w każdej kolejnej partii rozpoczynający przesuwa się o jedno miejsce - w 2. partii zaczyna 2. miejsce w rankingu, w 4. partii 4. miejsce, a w 5. partii (przy 4 graczach) ponownie 1. miejsce.',
+              },
             ],
           },
         ],
@@ -472,7 +497,7 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
                 text: 'Pozostałe karty należy ułożyć zakryte jako stos losowania, a jego górną kartę odkryć obok jako stos rozgrywki. Jeśli pierwsza odkryta karta jest kartą specjalną, należy ją pominąć i odwrócić kolejną.',
               },
               {
-                text: 'Grę rozpoczyna osoba po lewej stronie rozdającego, a rozgrywka toczy się zgodnie z ruchem wskazówek zegara.',
+                text: 'Grę rozpoczyna wyznaczona w danej partii osoba startująca (zgodnie z rotacją opartą o ranking KKOL), a rozgrywka toczy się zgodnie z ruchem wskazówek zegara.',
               },
             ],
           },
