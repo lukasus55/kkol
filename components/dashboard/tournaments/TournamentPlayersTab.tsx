@@ -27,10 +27,15 @@ export function TournamentPlayersTab({ players, setPlayers, isOwner, currentUser
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full h-full">
+    <div className="flex flex-col gap-4 w-full h-full">
 
-      <div className="flex items-center gap-3">
-        <PlayerSearchBar onSelect={onAddPlayer} />
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex-1 min-w-0 max-w-sm">
+          <PlayerSearchBar onSelect={onAddPlayer} />
+        </div>
+        <span className="text-xs font-medium text-text-500 shrink-0">
+          {players.length} uczestników
+        </span>
       </div>
 
       <div className="rounded-md bg-bg-100 overflow-x-auto flex-1 custom-scrollbar">

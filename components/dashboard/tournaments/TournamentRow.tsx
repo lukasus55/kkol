@@ -87,7 +87,7 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
           {/* Info */}
           <div className="flex flex-col gap-1.5 min-w-0">
             <div className="min-w-0">
-              {pageExists ? (
+              {pageExists && pageUrl ? (
                 <Link
                   href={`/${pageUrl}`}
                   onClick={(e) => e.stopPropagation()}

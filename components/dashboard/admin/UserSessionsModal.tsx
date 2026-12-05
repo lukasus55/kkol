@@ -124,7 +124,7 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
       maxWidth="max-w-xl"
       height="h-[550px]"
     >
-      <div className="p-4 sm:p-6 flex flex-col gap-4 h-full overflow-hidden">
+      <div className="flex flex-col gap-4 h-full overflow-hidden">
         {/* Top summary & Bulk Action */}
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-bg-300">
           <span className="text-sm text-text-700">

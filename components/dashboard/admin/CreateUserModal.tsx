@@ -101,7 +101,7 @@ export function CreateUserModal({ isOpen, onClose, onCreated }: CreateUserModalP
       maxWidth="max-w-lg"
       height="h-auto"
     >
-      <form onSubmit={handleSubmit} className="p-4 sm:p-6 flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {error && (
           <div className="bg-red-500/10 border border-red-500/30 text-danger-500 text-xs p-3 rounded-md">
             {error}
