@@ -9,7 +9,7 @@ import {
   LiveAvailabilityStatus,
   SummaryFriendAvailability
 } from './types';
-import { fetchAvailabilitySummary } from './availabilityHelper';
+import { fetchAvailabilitySummary, LiveAvailabilityInfo } from './availabilityHelper';
 
 export function useSummaryData(user: any) {
   const [loading, setLoading] = useState(true);
@@ -18,6 +18,11 @@ export function useSummaryData(user: any) {
   const [upcomingEvent, setUpcomingEvent] = useState<SummaryUpcomingEvent | null>(null);
   const [activePollsCount, setActivePollsCount] = useState<number>(0);
   const [userAvailabilityStatus, setUserAvailabilityStatus] = useState<LiveAvailabilityStatus>('unavailable');
+  const [userAvailabilityInfo, setUserAvailabilityInfo] = useState<LiveAvailabilityInfo>({
+    status: 'unavailable',
+    until: null,
+    nextStart: null,
+  });
   const [friendsAvailability, setFriendsAvailability] = useState<SummaryFriendAvailability[]>([]);
 
   useEffect(() => {
@@ -57,6 +62,7 @@ export function useSummaryData(user: any) {
 
         if (availData) {
           setUserAvailabilityStatus(availData.userStatus);
+          setUserAvailabilityInfo(availData.userStatusInfo);
           setFriendsAvailability(availData.friends);
         }
 
@@ -155,6 +161,7 @@ export function useSummaryData(user: any) {
     upcomingEvent,
     activePollsCount,
     userAvailabilityStatus,
+    userAvailabilityInfo,
     friendsAvailability,
     stats
   };

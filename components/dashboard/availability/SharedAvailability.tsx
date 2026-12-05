@@ -68,7 +68,7 @@ export default function SharedAvailability({ user }: { user: any }) {
   }
 
   return (
-    <div className="flex flex-col w-full h-full min-h-0 pb-6 px-4 sm:px-8 pt-4 gap-6 sm:gap-8 max-w-4xl mx-auto overflow-y-auto custom-scrollbar">
+    <div className="flex flex-col w-full h-full min-h-0 pb-6 px-4 sm:px-8 pt-6 gap-6 max-w-5xl mx-auto overflow-y-auto custom-scrollbar">
       {/* Search Bar */}
       <div className="w-full flex-shrink-0">
         <Input
@@ -101,10 +101,10 @@ export default function SharedAvailability({ user }: { user: any }) {
                 <div
                   key={f.id}
                   onClick={() => setSelectedUserId(f.id)}
-                  className="flex items-center justify-between bg-bg-200 rounded-md p-4 sm:p-5 hover:bg-bg-300 transition-colors group cursor-pointer"
+                  className="flex items-center justify-between gap-4 bg-bg-200 rounded-md min-h-[76px] px-4 py-3.5 sm:px-5 sm:py-4 hover:bg-bg-300 transition-colors group cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-bg-300 border border-bg-400 overflow-hidden shrink-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="w-9 h-9 rounded-full bg-bg-300 border border-bg-400 overflow-hidden shrink-0">
                       <img
                         src={avatarSrc}
                         alt={f.displayed_name}
@@ -112,20 +112,20 @@ export default function SharedAvailability({ user }: { user: any }) {
                       />
                     </div>
                     <div className="min-w-0">
-                      <span className="font-bold text-text-900 text-[15px] group-hover:text-white transition-colors truncate block">
+                      <span className="font-semibold text-text-900 text-sm sm:text-[15px] leading-snug group-hover:text-white transition-colors truncate block">
                         {f.displayed_name}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-                    <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-bg-100 group-hover:bg-bg-200 transition-colors">
-                      <div className={`w-2 h-2 rounded-full ${details.dotClass}`} />
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`w-2 h-2 rounded-full ${details.dotClass}`} />
                       <span className={`text-xs ${details.textClass}`}>
                         {details.label}
                       </span>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-text-500 group-hover:text-text-700 transition-transform group-hover:translate-x-0.5" />
+                    <ChevronRight className="w-4 h-4 text-text-500 group-hover:text-text-900 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </div>
               );

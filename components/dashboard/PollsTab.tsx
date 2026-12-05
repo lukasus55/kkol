@@ -63,10 +63,10 @@ export default function PollsTab({ user }: { user: any }) {
   );
 
   return (
-    <div className="flex flex-col w-full h-full min-h-0 pb-2 px-4 sm:px-8 pt-4 gap-6 sm:gap-8">
+    <div className="flex flex-col w-full h-full min-h-0 max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-2 gap-6">
       {/* Create Poll Bar */}
       {canCreate && (
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full max-w-4xl mx-auto flex-shrink-0">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full flex-shrink-0">
           <div className="flex-1 min-w-0">
             <Input
               value={name}
@@ -105,7 +105,7 @@ export default function PollsTab({ user }: { user: any }) {
       )}
 
       {isAdminMode && user?.role === 'admin' && (
-        <div className="w-full max-w-4xl mx-auto flex items-center justify-between text-xs text-amber-400 bg-bg-200 border border-bg-300 px-3.5 py-2.5 rounded-md">
+        <div className="w-full flex items-center justify-between text-xs text-amber-400 bg-bg-200 border border-bg-300 px-3.5 py-2.5 rounded-md">
           <span className="font-semibold flex items-center gap-2">
             <Shield className="w-4 h-4 text-amber-400 shrink-0" />
             Wszystkie ligi (Tryb administratora)
@@ -115,7 +115,7 @@ export default function PollsTab({ user }: { user: any }) {
       )}
 
       {/* Polls List */}
-      <div className="flex flex-col gap-3 w-full max-w-4xl mx-auto overflow-y-auto custom-scrollbar flex-1 pb-4">
+      <div className="flex flex-col gap-3 w-full overflow-y-auto custom-scrollbar flex-1 pb-4">
         {loading ? (
           <ListRowSkeleton count={4} />
         ) : polls.length === 0 ? (

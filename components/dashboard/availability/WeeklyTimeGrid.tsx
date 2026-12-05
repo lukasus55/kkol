@@ -189,7 +189,7 @@ export default function WeeklyTimeGrid({
 
   return (
     <div className="flex flex-col h-full bg-bg-100 rounded-md overflow-hidden relative">
-      <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 bg-bg-200 border-b border-bg-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-bg-200 border-b border-bg-300">
         <div>{headerLeft}</div>
         <div className="flex items-center gap-2 sm:gap-4">
           {!readOnly && (

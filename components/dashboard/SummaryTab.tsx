@@ -19,17 +19,14 @@ export default function SummaryTab({ user }: { user: any }) {
     tournaments,
     upcomingEvent,
     activePollsCount,
-    userAvailabilityStatus,
+    userAvailabilityInfo,
     friendsAvailability,
-    stats
   } = useSummaryData(user);
 
   if (loading) {
     return (
-      <div className="flex flex-col w-full h-full min-h-0 pb-6 px-4 sm:px-8 pt-4 gap-5 max-w-5xl mx-auto overflow-y-auto custom-scrollbar">
-        {/* Header Skeleton */}
+      <div className="flex flex-col w-full h-full min-h-0 pb-6 px-4 sm:px-8 pt-6 gap-5 max-w-5xl mx-auto overflow-y-auto custom-scrollbar">
         <div className="w-full bg-bg-200 rounded-md p-5 animate-pulse h-24" />
-        {/* Grid Skeleton */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-7 flex flex-col gap-5">
             <div className="w-full bg-bg-200 rounded-md p-5 animate-pulse h-72" />
@@ -45,8 +42,7 @@ export default function SummaryTab({ user }: { user: any }) {
   }
 
   return (
-    <div className="flex flex-col w-full h-full min-h-0 pb-6 px-4 sm:px-8 pt-4 gap-5 max-w-5xl mx-auto overflow-y-auto custom-scrollbar">
-      {/* Active Polls Notification (only rendered when there are open polls user has not answered yet) */}
+    <div className="flex flex-col w-full h-full min-h-0 pb-6 px-4 sm:px-8 pt-6 gap-5 max-w-5xl mx-auto overflow-y-auto custom-scrollbar">
       {activePollsCount > 0 && (
         <Link
           href="/dashboard/polls"
@@ -63,23 +59,16 @@ export default function SummaryTab({ user }: { user: any }) {
               </span>
             </div>
           </div>
-          <span className="text-xs font-semibold text-amber-400 group-hover:text-amber-300 transition-colors shrink-0">
-            Głosuj
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 group-hover:text-amber-300 transition-colors shrink-0">
+            <span>Głosuj</span>
+            <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
         </Link>
       )}
 
-      {/* Player Header */}
-      <PlayerHeaderCard
-        user={user}
-        rank={userRank}
-        totalPoints={userScore?.ranking ?? null}
-        stats={stats}
-      />
+      <PlayerHeaderCard user={user} statusInfo={userAvailabilityInfo} />
 
-      {/* Main Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Left Column: Ranking & Availability */}
         <div className="lg:col-span-7 flex flex-col gap-5">
           <RankingScoreCard
             currentUserId={user?.id}
@@ -87,13 +76,9 @@ export default function SummaryTab({ user }: { user: any }) {
             userScore={userScore}
             leaderboardContext={leaderboardContext}
           />
-          <AvailabilitySummaryCard
-            userStatus={userAvailabilityStatus}
-            friends={friendsAvailability}
-          />
+          <AvailabilitySummaryCard friends={friendsAvailability} />
         </div>
 
-        {/* Right Column: Upcoming Event & Recent Tournaments */}
         <div className="lg:col-span-5 flex flex-col gap-5">
           <UpcomingEventCard event={upcomingEvent} />
           <RecentTournamentsCard

@@ -33,7 +33,7 @@ export function PollRow({ poll }: PollRowProps) {
   const isNeutral = poll.status === 'neutral';
 
   const containerClasses = [
-    'flex items-center justify-between rounded-md p-4 sm:p-5 transition-all cursor-pointer group',
+    'flex items-center justify-between gap-4 rounded-md min-h-[76px] px-4 py-3.5 sm:px-5 sm:py-4 transition-all cursor-pointer group',
     isUnanswered
       ? 'bg-bg-200 hover:bg-bg-300 border-l-[3px] border-l-amber-400'
       : isEnded
@@ -46,7 +46,7 @@ export function PollRow({ poll }: PollRowProps) {
       onClick={() => router.push(`/poll/${poll.id}`)}
       className={containerClasses}
     >
-      <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+      <div className="flex items-center gap-3.5 min-w-0">
         {/* Status Icon */}
         <div className="flex-shrink-0">
           {isUnanswered ? (
@@ -66,7 +66,7 @@ export function PollRow({ poll }: PollRowProps) {
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap min-w-0">
             <span
-              className={`text-[15px] font-bold truncate group-hover:underline ${
+              className={`text-sm sm:text-[15px] font-semibold leading-snug truncate ${
                 isUnanswered ? 'text-white' : isEnded ? 'text-text-700' : 'text-text-900'
               }`}
             >
@@ -100,7 +100,7 @@ export function PollRow({ poll }: PollRowProps) {
             )}
           </div>
 
-          <span className="text-xs sm:text-[13px] text-text-500 truncate">
+          <span className="text-xs text-text-500 truncate">
             {poll.tournament_name || poll.tournament_id}
           </span>
         </div>
@@ -108,17 +108,17 @@ export function PollRow({ poll }: PollRowProps) {
 
       {/* Right Side */}
       <div className="flex items-center gap-3 shrink-0 text-right">
-        <span className="text-xs sm:text-sm font-medium text-text-500 hidden xs:inline">
+        <span className="text-xs font-medium text-text-500 hidden xs:inline">
           {getRelativeTime(poll.end_date)}
         </span>
 
         {isUnanswered ? (
-          <div className="flex items-center gap-1 text-xs font-semibold text-amber-400 group-hover:text-amber-300 transition-colors">
+          <div className="flex items-center gap-1 text-xs font-medium text-amber-400 group-hover:text-amber-300 transition-colors">
             <span>Wypełnij</span>
-            <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </div>
         ) : (
-          <ChevronRight className="w-4 h-4 text-text-500 transition-transform group-hover:translate-x-0.5" />
+          <ChevronRight className="w-4 h-4 text-text-500 group-hover:text-text-900 transition-transform group-hover:translate-x-0.5" />
         )}
       </div>
     </div>

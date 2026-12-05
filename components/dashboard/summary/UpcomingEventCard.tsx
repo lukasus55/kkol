@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { Calendar, ChevronRight } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import { SummaryUpcomingEvent } from './types';
 
 interface UpcomingEventCardProps {
@@ -36,21 +35,11 @@ export function UpcomingEventCard({ event }: UpcomingEventCardProps) {
   return (
     <div className="w-full bg-bg-200 rounded-md p-5 sm:p-6 flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-bg-300">
-        <div className="flex items-center gap-2.5">
-          <Calendar className="w-5 h-5 text-white" />
-          <h2 className="text-base sm:text-lg font-bold text-white tracking-wide leading-tight">
-            Najbliższe Wydarzenie
-          </h2>
-        </div>
-
-        <Link
-          href="/dashboard/calendar"
-          className="flex items-center gap-1 text-xs font-semibold text-text-500 hover:text-white transition-colors group"
-        >
-          <span>Kalendarz</span>
-          <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+      <div className="flex items-center gap-2.5 pb-3.5 mb-3.5 border-b border-bg-300">
+        <Calendar className="w-5 h-5 text-white shrink-0" />
+        <h2 className="text-base sm:text-lg font-bold text-white tracking-wide leading-tight">
+          Najbliższe Wydarzenie
+        </h2>
       </div>
 
       {/* Content */}

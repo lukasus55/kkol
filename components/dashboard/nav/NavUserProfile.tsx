@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
-import { UserAccountMenu } from '../UserAccountMenu';
+import { Shield, LogOut } from 'lucide-react';
+import { ActionMenu } from '../../ui/ActionMenu';
+import { useUser } from '../UserProvider';
 
 interface NavUserProfileProps {
   user: any;
@@ -11,7 +12,8 @@ interface NavUserProfileProps {
 }
 
 export function NavUserProfile({ user, onLogout }: NavUserProfileProps) {
-  const [showUserMenu, setShowUserMenu] = useState(false);
+  const { isAdminMode, toggleAdminMode } = useUser();
+  const isAdmin = user?.role === 'admin';
 
   const getRoleInfo = (role: string) => {
     const roles: Record<string, { name: string }> = {
@@ -50,27 +52,29 @@ export function NavUserProfile({ user, onLogout }: NavUserProfileProps) {
           </Link>
         </div>
 
-        <div className="flex items-center relative h-full">
-          <button
-            type="button"
-            className="text-text-700 cursor-pointer transition-colors hover:text-text-900"
-            onClick={() => setShowUserMenu(!showUserMenu)}
-            aria-label="Opcje konta"
-          >
-            <svg fill="currentColor" width="2rem" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="17.5" cy="12" r="1.5" />
-              <circle cx="12" cy="12" r="1.5" />
-              <circle cx="6.5" cy="12" r="1.5" />
-            </svg>
-          </button>
-
-          {showUserMenu && (
-            <UserAccountMenu
-              user={user}
-              onLogout={onLogout}
-              closeMenu={() => setShowUserMenu(false)}
-            />
-          )}
+        <div className="flex items-center h-full">
+          <ActionMenu
+            ariaLabel="Opcje konta"
+            preferredVertical="top"
+            preferredHorizontal="left"
+            items={[
+              {
+                id: 'admin-mode',
+                label: isAdminMode ? 'Wyłącz tryb administratora' : 'Włącz tryb administratora',
+                icon: <Shield className={`w-4 h-4 ${isAdminMode ? 'text-amber-400' : 'text-text-500'}`} />,
+                onClick: toggleAdminMode,
+                hidden: !isAdmin,
+              },
+              {
+                id: 'logout',
+                label: 'Wyloguj się',
+                icon: <LogOut className="w-4 h-4" />,
+                variant: 'danger',
+                dividerBefore: isAdmin,
+                onClick: onLogout,
+              },
+            ]}
+          />
         </div>
       </div>
     </div>
