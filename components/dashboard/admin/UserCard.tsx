@@ -106,14 +106,16 @@ export function UserCard({
                   {user.displayed_name}
                 </Link>
                 {!isTargetAdmin && onResetName && (
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon"
                     onClick={() => onResetName(user)}
-                    className="p-1 text-text-500 hover:text-amber-400 hover:bg-bg-300 rounded transition-colors shrink-0 cursor-pointer"
+                    className="!h-6 !w-6 hover:text-amber-400 shrink-0"
                     title="Wymuś zresetowanie nicku do 'Brak nazwy'"
                   >
                     <RotateCcw className="w-3 h-3" />
-                  </button>
+                  </Button>
                 )}
               </div>
               <span className="text-xs text-text-500 truncate block">
@@ -171,7 +173,8 @@ export function UserCard({
           <div className="flex items-center gap-2">
             <Button
               variant="secondary"
-              className="flex-1 text-xs py-1.5 flex items-center justify-center gap-1.5"
+              size="sm"
+              className="flex-1"
               onClick={() => onResetPassword(user)}
               title="Zresetuj hasło gracza"
             >
@@ -180,7 +183,8 @@ export function UserCard({
             </Button>
             <Button
               variant="secondary"
-              className="flex-1 text-xs py-1.5 flex items-center justify-center gap-1.5"
+              size="sm"
+              className="flex-1"
               onClick={() => onOpenSessions(user)}
               title="Zarządzaj aktywnymi sesjami"
             >
@@ -189,7 +193,8 @@ export function UserCard({
             </Button>
             <Button
               variant={isActive ? 'danger' : 'secondary'}
-              className="flex-1 text-xs py-1.5 flex items-center justify-center gap-1.5"
+              size="sm"
+              className="flex-1"
               onClick={() => onToggleStatus(user)}
               title={isActive ? 'Zablokuj konto użytkownika' : 'Odblokuj konto użytkownika'}
             >

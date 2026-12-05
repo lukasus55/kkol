@@ -44,10 +44,11 @@ export default function SessionItem({ session, onRevoke, isRevoking }: SessionIt
       <div className="flex sm:justify-end shrink-0">
         <Button
           variant={session.is_current ? 'secondary' : 'danger'}
+          size="sm"
           onClick={() => onRevoke(session)}
           isLoading={isRevoking}
           disabled={isRevoking}
-          className="text-xs py-1.5 px-3 whitespace-nowrap"
+          className="whitespace-nowrap"
         >
           {session.is_current ? 'Wyloguj się' : 'Wyloguj'}
         </Button>

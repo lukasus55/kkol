@@ -2,6 +2,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useToast } from '../../ui/ToastProvider';
 import { Button } from '../../ui/Button';
+import { SegmentedTabs } from '../../ui/SegmentedTabs';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, Check } from 'lucide-react';
 import WeeklyTimeGrid, { TimeBlock } from './WeeklyTimeGrid';
 
@@ -234,35 +235,44 @@ export default function MyAvailability({ user }: { user: any }) {
           isLoading={activeRequests > 0}
           headerLeft={
             <div className="flex items-center gap-4">
-              <div className="flex bg-bg-300 p-1 rounded-md">
-                <button
-                  onClick={() => setMode('routine')}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded text-sm font-bold transition-colors ${mode === 'routine' ? 'bg-bg-100 text-text-900 shadow-sm' : 'text-text-500 hover:text-text-900 hover:bg-bg-200'}`}
-                >
-                  <Clock className="w-4 h-4" />
-                  <span className="hidden md:inline">Szablon Tygodnia</span>
-                  <span className="inline md:hidden">Szablon</span>
-                </button>
-                <button
-                  onClick={() => setMode('specific_week')}
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded text-sm font-bold transition-colors ${mode === 'specific_week' ? 'bg-bg-100 text-text-900 shadow-sm' : 'text-text-500 hover:text-text-900 hover:bg-bg-200'}`}
-                >
-                  <CalendarIcon className="w-4 h-4" />
-                  <span className="hidden md:inline">Konkretny Tydzień</span>
-                  <span className="inline md:hidden">Konkretny</span>
-                </button>
-              </div>
-              <span className="text-sm font-medium text-text-500 hidden xl:inline">
+              <SegmentedTabs
+                value={mode}
+                onChange={setMode}
+                surface="dark"
+                items={[
+                  {
+                    id: 'routine',
+                    icon: <Clock className="w-3.5 h-3.5" />,
+                    label: (
+                      <>
+                        <span className="hidden md:inline">Szablon Tygodnia</span>
+                        <span className="inline md:hidden">Szablon</span>
+                      </>
+                    ),
+                  },
+                  {
+                    id: 'specific_week',
+                    icon: <CalendarIcon className="w-3.5 h-3.5" />,
+                    label: (
+                      <>
+                        <span className="hidden md:inline">Konkretny Tydzień</span>
+                        <span className="inline md:hidden">Konkretny</span>
+                      </>
+                    ),
+                  },
+                ]}
+              />
+              <span className="text-xs font-medium text-text-500 hidden xl:inline">
                 {mode === 'routine' ? 'Przeciągnij myszką, aby tworzyć i edytować bloki.' : 'Edytujesz wyjątki dla konkretnych dat.'}
               </span>
             </div>
           }
           headerRight={
             <div className="flex items-center gap-2 sm:gap-4">
-              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-text-500">
+              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-medium text-text-500">
                 {activeRequests > 0 ? (
                   <>
-                    <div className="w-3.5 h-3.5 border-2 border-text-400 border-t-transparent rounded-full animate-spin" />
+                    <div className="w-3.5 h-3.5 border-2 border-text-500 border-t-transparent rounded-full animate-spin" />
                     <span className="hidden lg:inline">Zapisywanie...</span>
                   </>
                 ) : (
@@ -271,29 +281,35 @@ export default function MyAvailability({ user }: { user: any }) {
               </div>
               {mode === 'specific_week' && (
                 <div className="flex items-center gap-1 sm:gap-2">
-                  <button
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon"
                     onClick={() => {
                       const d = new Date(currentWeekStart);
                       d.setDate(d.getDate() - 7);
                       setCurrentWeekStart(d);
                     }}
-                    className="p-1 bg-bg-300 rounded hover:bg-bg-400 transition-colors"
+                    aria-label="Poprzedni tydzień"
                   >
-                    <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </button>
-                  <span className="font-bold text-text-900 min-w-[85px] sm:min-w-[110px] text-center text-xs sm:text-sm">
+                    <ChevronLeft className="w-4 h-4" />
+                  </Button>
+                  <span className="font-semibold text-text-900 min-w-[85px] sm:min-w-[110px] text-center text-xs sm:text-sm">
                     {currentWeekStart.toLocaleDateString('pl-PL', { month: 'numeric', day: 'numeric' })} - {new Date(currentWeekStart.getTime() + 6 * 24 * 60 * 60 * 1000).toLocaleDateString('pl-PL', { month: 'numeric', day: 'numeric' })}
                   </span>
-                  <button
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon"
                     onClick={() => {
                       const d = new Date(currentWeekStart);
                       d.setDate(d.getDate() + 7);
                       setCurrentWeekStart(d);
                     }}
-                    className="p-1 bg-bg-300 rounded hover:bg-bg-400 transition-colors"
+                    aria-label="Następny tydzień"
                   >
-                    <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </button>
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
                 </div>
               )}
             </div>

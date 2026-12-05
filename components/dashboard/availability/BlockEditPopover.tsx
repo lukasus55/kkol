@@ -158,11 +158,11 @@ export const BlockEditPopover: React.FC<BlockEditPopoverProps> = ({
         </div>
 
         <div className="flex justify-between items-center gap-2 pt-2 border-t border-bg-300">
-          <Button variant="danger" onClick={onDelete} className="gap-1.5 py-1.5 px-3 text-xs">
+          <Button variant="danger" size="sm" onClick={onDelete}>
             <Trash2 className="w-3.5 h-3.5" />
             Usuń
           </Button>
-          <Button variant="primary" onClick={onClose} className="gap-1.5 py-1.5 px-4 text-xs">
+          <Button variant="primary" size="sm" onClick={onClose}>
             <Check className="w-3.5 h-3.5" />
             Gotowe
           </Button>

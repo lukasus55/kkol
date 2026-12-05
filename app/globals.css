@@ -61,6 +61,10 @@
   input {
     @apply flex-1 min-w-0 bg-bg-200 border border-bg-400 text-text-700 px-3 rounded text-base h-10 transition-colors outline-none focus:border-text-900;
   }
+
+  button {
+    cursor: pointer;
+  }
 }
 
 @keyframes toast-progress {
@@ -432,14 +436,6 @@ ul {
 
 #common-footer.footer-ready {
   opacity: 1;
-}
-
-button {
-  outline: inherit;
-  border: none;
-  cursor: pointer;
-  background-color: inherit;
-  color: inherit;
 }
 
 ::-webkit-scrollbar {

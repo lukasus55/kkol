@@ -113,8 +113,8 @@ export function TriviaModal({ isOpen, onClose, onSuccess, triviaToEdit }: Trivia
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-3 border-t border-bg-300">
-          <Button type="button" variant="secondary" onClick={onClose} disabled={loading}>
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-bg-300">
+          <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
             Anuluj
           </Button>
           <Button type="submit" variant="primary" isLoading={loading}>

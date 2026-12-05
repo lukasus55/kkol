@@ -48,8 +48,8 @@ export const DaysHeader: React.FC<DaysHeaderProps> = ({
         {hasOverride && !readOnly && (
           <Button
             variant="danger"
+            size="sm"
             onClick={() => onRevertDay(selectedDayIndex)}
-            className="text-xs py-1 px-2.5 gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Przywróć rutynę

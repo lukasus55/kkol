@@ -32,7 +32,7 @@ export function VideoChapterOverlay({
       >
         <Button
           type="button"
-          variant="tertiary"
+          variant="ghost"
           onClick={onToggleMobileExpand}
           aria-expanded={false}
           aria-label="Rozwiń listę rozdziałów wideo"
@@ -68,7 +68,7 @@ export function VideoChapterOverlay({
             <Button
               key={section.id}
               type="button"
-              variant="tertiary"
+              variant="ghost"
               onClick={() => onSelectSection(section)}
               aria-current={isCurrent ? 'true' : undefined}
               className={`!h-auto !w-full !justify-end !text-right !border-0 !bg-transparent hover:!bg-white/10 !px-2.5 !py-1.5 transition-colors ${

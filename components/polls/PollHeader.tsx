@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
-import { Clock, Filter, Tag, Settings, BarChart2, Pencil, CheckSquare, Search, Users } from 'lucide-react';
+import { Clock, Filter, Tag, Settings, Search, Users } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { SegmentedTabs } from '@/components/ui/SegmentedTabs';
 
 interface PollHeaderProps {
   poll: any;
@@ -49,52 +51,41 @@ export default function PollHeader({
   return (
     <>
       {/* TABS & TOOLS - Sticky Top Bar (100% width background) */}
-      <div className="w-full sticky top-16 z-40 bg-bg-200 border-b border-bg-300 shadow-sm">
-        <div className="w-full max-w-[800px] mx-auto px-4 pt-3 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="w-full sticky top-16 z-40 bg-bg-200 border-b border-bg-300">
+        <div className="w-full max-w-[800px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
 
           {/* TABS */}
-          <div className="flex items-center gap-6 overflow-x-auto w-full md:w-auto scrollbar-hide">
-            <button
-              onClick={() => setMode('vote')}
-              className={`pb-3 px-1 font-medium text-sm transition-colors border-b-2 whitespace-nowrap flex items-center gap-2 ${mode === 'vote' ? 'border-accent-500 text-accent-600' : 'border-transparent text-text-500 hover:text-text-800 hover:border-bg-400'}`}
-            >
-              Głosowanie
-            </button>
-
-            <button
-              onClick={() => setMode('results')}
-              className={`pb-3 px-1 font-medium text-sm transition-colors border-b-2 whitespace-nowrap flex items-center gap-2 ${mode === 'results' ? 'border-accent-500 text-accent-600' : 'border-transparent text-text-500 hover:text-text-800 hover:border-bg-400'}`}
-            >
-              Wyniki
-            </button>
-
-            {permissions.canEditQuestions && (
-              <button
-                onClick={() => setMode('edit')}
-                className={`pb-3 px-1 font-medium text-sm transition-colors border-b-2 whitespace-nowrap flex items-center gap-2 ${mode === 'edit' ? 'border-accent-500 text-accent-600' : 'border-transparent text-text-500 hover:text-text-800 hover:border-bg-400'}`}
-              >
-                Edycja
-              </button>
-            )}
-          </div>
+          <SegmentedTabs
+            value={mode}
+            onChange={setMode}
+            surface="dark"
+            items={[
+              { id: 'vote' as const, label: 'Głosowanie' },
+              { id: 'results' as const, label: 'Wyniki' },
+              ...(permissions.canEditQuestions ? [{ id: 'edit' as const, label: 'Edycja' }] : []),
+            ]}
+          />
 
           {/* TOOLS */}
-          <div className="flex items-center gap-4 pb-3 w-full md:w-auto justify-end">
+          <div className="flex items-center gap-1.5 justify-end">
 
             {/* Filter Dropdown */}
             <div className="relative">
-              <button
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
-                className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${selectedLabels.length > 0 || filterQuery ? 'text-accent-500' : 'text-text-500 hover:text-text-900'}`}
+                className={selectedLabels.length > 0 || filterQuery ? 'text-text-900 bg-bg-300' : ''}
               >
                 <Filter className="w-4 h-4" />
                 <span className="hidden md:inline">Filtry</span>
-              </button>
+              </Button>
 
               {isFilterOpen && (
                 <>
                   <div className="fixed inset-0 z-40" onClick={() => setIsFilterOpen(false)} />
-                  <div className="absolute right-0 md:right-1/2 md:translate-x-1/2 top-full mt-2 w-64 bg-bg-100 border border-bg-300 rounded-md shadow-xl z-50 p-4 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2">
+                  <div className="absolute right-0 md:right-1/2 md:translate-x-1/2 top-full mt-2 w-64 bg-bg-100 border border-bg-300 rounded-md z-50 p-4 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2">
                     <div className="relative">
                       <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-500" />
                       <input
@@ -102,21 +93,22 @@ export default function PollHeader({
                         placeholder="Szukaj pytania..."
                         value={filterQuery}
                         onChange={(e) => setFilterQuery(e.target.value)}
-                        className="w-full bg-bg-100 border border-bg-300 text-text-900 rounded-md pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-accent-500"
+                        className="w-full bg-bg-200 border border-bg-400 text-text-900 rounded-md pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-text-900"
                       />
                     </div>
 
                     {labels.length > 0 && (
                       <div className="flex flex-col gap-2">
-                        <span className="text-xs font-bold text-text-500 uppercase tracking-wider">Etykiety</span>
+                        <span className="text-xs font-semibold text-text-500 uppercase tracking-wider">Etykiety</span>
                         <div className="flex flex-wrap gap-2 max-h-[200px] overflow-y-auto pr-1">
                           {labels.map(lbl => {
                             const isSelected = selectedLabels.includes(lbl.id);
                             return (
                               <button
                                 key={lbl.id}
+                                type="button"
                                 onClick={() => toggleLabelFilter(lbl.id)}
-                                className={`px-2 py-1 rounded-md text-xs font-medium border flex items-center gap-1.5 transition-opacity cursor-pointer hover:opacity-75`}
+                                className="px-2 py-1 rounded-md text-xs font-medium border flex items-center gap-1.5 transition-opacity cursor-pointer hover:opacity-80"
                                 style={{
                                   borderColor: isSelected ? lbl.hex : 'var(--color-bg-400)',
                                   backgroundColor: isSelected ? `${lbl.hex}20` : 'transparent',
@@ -137,17 +129,17 @@ export default function PollHeader({
             </div>
 
             {permissions.canEditLabels && (
-              <button onClick={onOpenLabels} className="flex items-center gap-1.5 text-sm font-medium text-text-500 hover:text-text-900 transition-colors">
+              <Button type="button" variant="ghost" size="sm" onClick={onOpenLabels}>
                 <Tag className="w-4 h-4" />
                 <span className="hidden md:inline">Etykiety</span>
-              </button>
+              </Button>
             )}
 
             {permissions.canEditSettings && (
-              <button onClick={onOpenSettings} className="flex items-center gap-1.5 text-sm font-medium text-text-500 hover:text-text-900 transition-colors">
+              <Button type="button" variant="ghost" size="sm" onClick={onOpenSettings}>
                 <Settings className="w-4 h-4" />
                 <span className="hidden md:inline">Ustawienia</span>
-              </button>
+              </Button>
             )}
 
           </div>

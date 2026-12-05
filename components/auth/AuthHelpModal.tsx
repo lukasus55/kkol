@@ -39,7 +39,7 @@ export function AuthHelpModal({ type, onClose }: AuthHelpModalProps) {
       height="h-auto"
       footer={
         <div className="flex justify-end">
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             Rozumiem
           </Button>
         </div>

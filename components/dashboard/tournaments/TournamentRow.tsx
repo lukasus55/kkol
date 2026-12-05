@@ -8,6 +8,7 @@ import { TournamentEventsModal } from './TournamentEventsModal';
 import { ConfirmationPopup } from '../../ui/ConfirmationPopup';
 import { useToast } from '../../ui/ToastProvider';
 import { TierBadge } from '../../ui/TierBadge';
+import { Button } from '../../ui/Button';
 
 interface TournamentRowProps {
   tournament: any;
@@ -114,17 +115,18 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
           </div>
 
           {/* More Actions Button */}
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={(e) => {
               e.stopPropagation();
               setMenuOpen(!menuOpen);
             }}
-            className="text-text-700 hover:text-text-900 transition-colors p-1.5 rounded-md hover:bg-bg-400/50"
             aria-label="Więcej opcji"
           >
             <MoreHorizontal className="w-5 h-5" />
-          </button>
+          </Button>
 
           {menuOpen && (
             <TournamentActionsMenu

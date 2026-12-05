@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { Button } from './Button';
 
 interface ModalProps {
   isOpen: boolean;
@@ -55,14 +56,15 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-3xl'
       >
         <div className="px-5 py-3.5 flex justify-between items-center gap-3 bg-bg-200 flex-shrink-0">
           <div className="text-base font-semibold text-text-900 tracking-tight flex-1 min-w-0">{title}</div>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="icon"
             onClick={onClose}
             aria-label="Zamknij"
-            className="text-text-500 hover:text-text-900 transition-colors p-1.5 rounded-md hover:bg-bg-300 shrink-0"
           >
             <X className="w-4 h-4" />
-          </button>
+          </Button>
         </div>
 
         <div className="p-5 overflow-y-auto bg-bg-100 flex-1 custom-scrollbar">

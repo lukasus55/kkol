@@ -6,6 +6,7 @@ import { useToast } from '../../ui/ToastProvider';
 import { NumberInput } from '../../ui/NumberInput';
 import { Select } from '../../ui/Select';
 import { ConfirmationPopup } from '../../ui/ConfirmationPopup';
+import { SegmentedTabs } from '../../ui/SegmentedTabs';
 
 type EventEditorModalProps = {
   isOpen: boolean;
@@ -207,8 +208,8 @@ export function EventEditorModal({ isOpen, onClose, mode, initialData, onSuccess
   if (!isOpen) return null;
 
   const footer = (
-    <div className="flex justify-end items-center gap-2">
-      <Button variant="secondary" onClick={onClose} disabled={loading}>
+    <div className="flex justify-end items-center gap-2.5 w-full">
+      <Button variant="outline" onClick={onClose} disabled={loading}>
         Anuluj
       </Button>
       {mode === 'edit' && activeTab === 'details' && (
@@ -217,7 +218,7 @@ export function EventEditorModal({ isOpen, onClose, mode, initialData, onSuccess
         </Button>
       )}
       <Button variant="primary" onClick={activeTab === 'details' ? handleSaveDetails : handleSaveResults} disabled={loading}>
-        {mode === 'create' ? 'Utwórz' : 'Zapisz Zmiany'}
+        {mode === 'create' ? 'Utwórz' : 'Zapisz zmiany'}
       </Button>
     </div>
   );
@@ -229,129 +230,124 @@ export function EventEditorModal({ isOpen, onClose, mode, initialData, onSuccess
         title="Usuń wydarzenie"
         message="Czy na pewno chcesz trwale usunąć to wydarzenie? Ta akcja jest nieodwracalna."
         confirmText="Usuń"
+        confirmVariant="danger"
         onConfirm={executeDelete}
         onClose={() => setConfirmOpen(false)}
       />
-      <Modal isOpen={isOpen} onClose={onClose} title={mode === 'create' ? 'Utwórz Nowe Wydarzenie' : 'Edytuj Wydarzenie'} footer={footer}>
+      <Modal
+        isOpen={isOpen}
+        onClose={onClose}
+        height="h-[600px]"
+        title={
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 w-full">
+            <span>{mode === 'create' ? 'Utwórz nowe wydarzenie' : 'Edytuj wydarzenie'}</span>
+            {mode === 'edit' && (
+              <SegmentedTabs
+                value={activeTab}
+                onChange={setActiveTab}
+                items={[
+                  { id: 'details', label: 'Szczegóły' },
+                  { id: 'results', label: 'Wyniki' },
+                ]}
+              />
+            )}
+          </div>
+        }
+        footer={footer}
+      >
+        {activeTab === 'details' ? (
+          <div className="flex flex-col gap-5 w-full">
+            <Input
+              label="Nazwa wydarzenia"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              placeholder="Wprowadź nazwę..."
+            />
 
-        {/* Tabs */}
-        <div className="flex gap-2 mb-6 border-b border-bg-400 pb-4">
-          <button
-            onClick={() => setActiveTab('details')}
-            className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-colors ${activeTab === 'details' ? 'bg-bg-300 text-text-900' : 'text-text-900 hover:bg-bg-200'}`}
-          >
-            Szczegóły
-          </button>
-          {mode === 'edit' && (
-            <button
-              onClick={() => setActiveTab('results')}
-              className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-colors ${activeTab === 'results' ? 'bg-bg-300 text-text-900' : 'text-text-900 hover:bg-bg-200'}`}
-            >
-              Wyniki
-            </button>
-          )}
-        </div>
-
-        <div className="flex-1 pr-2 custom-scrollbar min-h-[300px]">
-          {activeTab === 'details' ? (
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-semibold text-text-700 text-center">Nazwa Wydarzenia:</label>
-                <Input value={name} onChange={e => setName(e.target.value)} placeholder="Wprowadź nazwę..." className="text-center" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="flex flex-col gap-1">
+                <label className="text-[13px] font-normal text-text-700">Turniej</label>
+                <Select
+                  value={tournamentId}
+                  onChange={setTournamentId}
+                  disabled={mode === 'edit' || fetching}
+                  options={fetching
+                    ? [{ value: '', label: 'Ładowanie...' }]
+                    : tournaments.length === 0
+                      ? [{ value: '', label: 'Brak dostępnych turniejów' }]
+                      : tournaments.map(t => ({ value: t.id, label: `${t.displayed_name} (${t.id})` }))
+                  }
+                />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-semibold text-text-700 text-center">ID Turnieju:</label>
-                  <Select
-                    value={tournamentId}
-                    onChange={setTournamentId}
-                    disabled={mode === 'edit' || fetching}
-                    options={fetching
-                      ? [{ value: '', label: 'Ładowanie...' }]
-                      : tournaments.length === 0
-                        ? [{ value: '', label: 'Brak dostępnych turniejów' }]
-                        : tournaments.map(t => ({ value: t.id, label: `${t.displayed_name} (${t.id})` }))
-                    }
-                  />
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-semibold text-text-700 text-center">Ważność:</label>
-                  <Select
-                    value={isMajor ? 'true' : 'false'}
-                    onChange={val => setIsMajor(val === 'true')}
-                    options={[
-                      { value: 'false', label: 'Małe wydarzenie' },
-                      { value: 'true', label: 'Główne wydarzenie' }
-                    ]}
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-semibold text-text-700 text-center">Początek:</label>
-                  <input
-                    type="datetime-local"
-                    value={startDate}
-                    onChange={e => setStartDate(e.target.value)}
-                    className="bg-bg-300 border border-bg-400 rounded p-2 text-center text-text-900 outline-none focus:border-accent-500 transition-colors"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-semibold text-text-700 text-center">Koniec (Opcjonalne):</label>
-                  <input
-                    type="datetime-local"
-                    value={endDate}
-                    onChange={e => setEndDate(e.target.value)}
-                    className="bg-bg-300 border border-bg-400 rounded p-2 text-center text-text-900 outline-none focus:border-accent-500 transition-colors"
-                  />
-                </div>
+              <div className="flex flex-col gap-1">
+                <label className="text-[13px] font-normal text-text-700">Ważność</label>
+                <Select
+                  value={isMajor ? 'true' : 'false'}
+                  onChange={val => setIsMajor(val === 'true')}
+                  options={[
+                    { value: 'false', label: 'Małe wydarzenie' },
+                    { value: 'true', label: 'Główne wydarzenie' }
+                  ]}
+                />
               </div>
             </div>
-          ) : (
-            <div className="flex flex-col">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="">
-                    <th className="p-3 text-text-700 font-semibold">Gracz</th>
-                    <th className="p-3 text-text-700 font-semibold text-center w-24">Pozycja</th>
-                    <th className="p-3 text-text-700 font-semibold text-center w-24">Punkty</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {results.length === 0 ? (
-                    <tr><td colSpan={3} className="p-4 text-center text-text-500">Brak graczy przypisanych do tego turnieju.</td></tr>
-                  ) : (
-                    results.map((r, idx) => (
-                      <tr key={r.player_id} className="hover:bg-bg-200 transition-colors">
-                        <td className="p-3 font-semibold text-text-900">{r.displayed_name}</td>
-                        <td className="p-3 text-center">
-                          <NumberInput
-                            value={r.position ?? ''}
-                            onChange={e => updateResult(idx, 'position', e.target.value)}
-                            placeholder="-"
-                            className="w-16 mx-auto"
-                          />
-                        </td>
-                        <td className="p-3 text-center">
-                          <NumberInput
-                            value={r.points ?? ''}
-                            onChange={e => updateResult(idx, 'points', e.target.value)}
-                            placeholder="-"
-                            className="w-16 mx-auto"
-                          />
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                label="Początek"
+                type="datetime-local"
+                value={startDate}
+                onChange={e => setStartDate(e.target.value)}
+              />
+              <Input
+                label="Koniec (Opcjonalne)"
+                type="datetime-local"
+                value={endDate}
+                onChange={e => setEndDate(e.target.value)}
+              />
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div className="rounded-md bg-bg-100 overflow-x-auto custom-scrollbar">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead className="bg-bg-300 border-b border-bg-400 text-text-700">
+                <tr>
+                  <th className="p-3 font-semibold">Gracz</th>
+                  <th className="p-3 font-semibold text-center w-24">Pozycja</th>
+                  <th className="p-3 font-semibold text-center w-24">Punkty</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-bg-400">
+                {results.length === 0 ? (
+                  <tr><td colSpan={3} className="p-6 text-center text-text-500">Brak graczy przypisanych do tego turnieju.</td></tr>
+                ) : (
+                  results.map((r, idx) => (
+                    <tr key={r.player_id} className="hover:bg-bg-200 transition-colors">
+                      <td className="p-3 font-medium text-text-900">{r.displayed_name}</td>
+                      <td className="p-2 text-center">
+                        <NumberInput
+                          value={r.position ?? ''}
+                          onChange={e => updateResult(idx, 'position', e.target.value)}
+                          placeholder="-"
+                          className="w-20 mx-auto"
+                        />
+                      </td>
+                      <td className="p-2 text-center">
+                        <NumberInput
+                          value={r.points ?? ''}
+                          onChange={e => updateResult(idx, 'points', e.target.value)}
+                          placeholder="-"
+                          className="w-20 mx-auto"
+                        />
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
       </Modal>
     </>
   );

@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { GripVertical, Trash2, Plus, ExternalLink, Link2, Tag } from 'lucide-react';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
 
 interface PollEditTabProps {
     questions: any[];
@@ -13,12 +15,14 @@ interface PollEditTabProps {
 }
 
 const AddQuestionButton = ({ onClick, className = '' }: { onClick: () => void, className?: string }) => (
-    <button
+    <Button
+        type="button"
+        variant="secondary"
         onClick={onClick}
-        className={`w-full py-4 border-2 border-dashed border-accent-500/50 text-accent-500 rounded-md text-lg font-bold hover:bg-accent-500 hover:text-white hover:border-solid hover:border-accent-500 transition-all duration-300 flex items-center justify-center gap-2 ${className}`}
+        className={`w-full h-11 border border-dashed border-bg-400 bg-transparent text-text-700 hover:bg-bg-200 hover:text-text-900 hover:border-bg-500 ${className}`}
     >
-        <Plus className="w-6 h-6" /> Dodaj nowe pytanie
-    </button>
+        <Plus className="w-4 h-4" /> Dodaj nowe pytanie
+    </Button>
 );
 
 export default function PollEditTab({
@@ -229,54 +233,63 @@ export default function PollEditTab({
                                 onDragEnter={(e) => handleDragEnter(e, index)}
                                 onDragEnd={handleDragEnd}
                                 onDragOver={(e) => e.preventDefault()}
-                                className={`bg-bg-200 rounded-md p-4 md:p-6 w-full shadow-sm flex flex-col gap-4 transition-all ${draggedIndex === index ? 'opacity-50 border-accent-500 scale-[0.98]' : 'hover:border-bg-500'}`}
+                                className={`bg-bg-200 rounded-md p-4 md:p-5 w-full border flex flex-col gap-4 transition-all ${draggedIndex === index ? 'opacity-50 border-accent-500 scale-[0.98]' : 'border-transparent hover:border-bg-400'}`}
                             >
                                 {/* Header Row */}
-                                <div className="flex gap-4">
+                                <div className="flex gap-3">
                                     <div
-                                        className="cursor-grab text-bg-500 hover:text-text-500 mt-2"
+                                        className="cursor-grab text-bg-500 hover:text-text-500 mt-2.5"
                                         onMouseEnter={() => setDragEnabledId(q.id)}
                                         onMouseLeave={() => setDragEnabledId(null)}
                                     >
                                         <GripVertical className="w-5 h-5" />
                                     </div>
 
-                                    <div className="flex-1 flex flex-col md:flex-row gap-4">
-                                        <input
+                                    <div className="flex-1 flex flex-col md:flex-row gap-3">
+                                        <Input
                                             type="text"
                                             placeholder="Treść pytania"
                                             value={q.name}
                                             onChange={(e) => handleQuestionChange(q.id, 'name', e.target.value)}
-                                            className="w-full bg-bg-100 border border-bg-400 text-text-900 rounded-md px-4 py-2 font-medium focus:outline-none focus:border-accent-500"
+                                            className="bg-bg-100 font-medium"
                                         />
 
-                                        <div className="flex gap-2">
-                                            <div className="relative flex-1 md:w-64">
-                                                <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-500" />
-                                                <input
+                                        <div className="flex gap-2 items-center">
+                                            <div className="relative flex-1 md:w-60">
+                                                <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-500 z-10 pointer-events-none" />
+                                                <Input
                                                     type="text"
                                                     placeholder="Link (opcjonalnie)"
                                                     value={q.page_url || ''}
                                                     onChange={(e) => handleQuestionChange(q.id, 'page_url', e.target.value)}
-                                                    className="w-full bg-bg-100 border border-bg-400 text-text-700 rounded-md pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-accent-500"
+                                                    className="bg-bg-100 pl-9"
                                                 />
                                             </div>
                                             <Tooltip content={q.multiple_choice ? "Pytanie wielokrotnego wyboru (kliknij aby zmienić)" : "Pytanie jednokrotnego wyboru (kliknij aby zmienić)"}>
-                                                <button
+                                                <Button
                                                     type="button"
+                                                    variant="ghost"
+                                                    size="icon"
                                                     onClick={() => handleQuestionChange(q.id, 'multiple_choice', !q.multiple_choice)}
-                                                    className="shrink-0 w-10 h-10 flex items-center justify-center rounded-md hover:bg-bg-300 transition-colors group"
+                                                    className="shrink-0 w-9 h-9 group"
                                                 >
-                                                    <div className={`relative flex items-center justify-center shrink-0 border-[2px] border-text-500 transition-all duration-300 ease-in-out group-hover:border-text-900 ${q.multiple_choice ? 'w-[22px] h-[22px] rounded-[2px] rotate-90' : 'w-[22px] h-[22px] rounded-[11px] rotate-0'
+                                                    <div className={`relative flex items-center justify-center shrink-0 border-2 border-text-500 transition-all duration-300 ease-in-out group-hover:border-text-900 ${q.multiple_choice ? 'w-5 h-5 rounded-sm rotate-90' : 'w-5 h-5 rounded-full rotate-0'
                                                         }`}>
-                                                        <div className={`transition-all duration-300 ease-in-out bg-text-500 group-hover:bg-text-900 ${q.multiple_choice ? 'w-2.5 h-2.5 rounded-[2px]' : 'w-[10px] h-[10px] rounded-[5px]'
+                                                        <div className={`transition-all duration-300 ease-in-out bg-text-500 group-hover:bg-text-900 ${q.multiple_choice ? 'w-2 h-2 rounded-[1px]' : 'w-2 h-2 rounded-full'
                                                             }`} />
                                                     </div>
-                                                </button>
+                                                </Button>
                                             </Tooltip>
-                                            <button onClick={() => handleRemoveQuestion(q.id)} className="shrink-0 w-10 h-10 flex items-center justify-center bg-red-500/10 text-red-500 rounded-md hover:bg-red-500 hover:text-white transition-colors" title="Usuń pytanie">
+                                            <Button
+                                                type="button"
+                                                variant="danger"
+                                                size="icon"
+                                                onClick={() => handleRemoveQuestion(q.id)}
+                                                className="shrink-0 w-9 h-9"
+                                                title="Usuń pytanie"
+                                            >
                                                 <Trash2 className="w-4 h-4" />
-                                            </button>
+                                            </Button>
                                         </div>
                                     </div>
                                 </div>
@@ -305,39 +318,44 @@ export default function PollEditTab({
                                     )}
 
                                     <div className="relative">
-                                        <button
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="sm"
                                             onClick={() => setOpenLabelEditorId(openLabelEditorId === q.id ? null : q.id)}
-                                            className="text-xs flex items-center gap-1 text-text-500 hover:text-accent-500 cursor-pointer transition-colors"
                                             title="Zarządzaj etykietami"
                                         >
                                             <Tag className="w-3.5 h-3.5" />
                                             {q.labels?.length ? 'Zmień' : 'Dodaj etykietę'}
-                                        </button>
+                                        </Button>
 
                                         {openLabelEditorId === q.id && (
                                             <>
                                                 <div className="fixed inset-0 z-10" onClick={() => setOpenLabelEditorId(null)} />
-                                                <div className="absolute left-0 top-8 z-20 w-48 bg-bg-100 border border-bg-300 rounded-md shadow-xl p-2 flex flex-col gap-1">
+                                                <div className="absolute left-0 top-9 z-20 w-48 bg-bg-100 border border-bg-300 rounded-md p-1.5 flex flex-col gap-1">
                                                     {labels.length === 0 ? (
                                                         <span className="text-xs text-text-500 p-2 text-center">Brak etykiet w ankiecie. Utwórz je w opcjach ankiety.</span>
                                                     ) : (
                                                         labels.map(l => {
                                                             const isSelected = q.labels?.some((lbl: any) => lbl.id == l.id);
                                                             return (
-                                                                <button
+                                                                <Button
                                                                     key={l.id}
+                                                                    type="button"
+                                                                    variant={isSelected ? 'secondary' : 'ghost'}
+                                                                    size="sm"
                                                                     onClick={() => {
                                                                         const newLabels = isSelected
                                                                             ? q.labels.filter((lbl: any) => lbl.id != l.id)
                                                                             : [...(q.labels || []), l];
                                                                         handleQuestionChange(q.id, 'labels', newLabels);
                                                                     }}
-                                                                    className={`flex items-center gap-2 px-2 py-1.5 rounded-md text-sm text-left transition-colors cursor-pointer ${isSelected ? 'bg-bg-200' : 'hover:bg-bg-200'}`}
+                                                                    className="w-full justify-start"
                                                                 >
-                                                                    <div className="w-3 h-3 rounded-full shrink-0" style={{ backgroundColor: l.hex }} />
-                                                                    <span className="truncate flex-1 font-medium text-text-900">{l.name}</span>
+                                                                    <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: l.hex }} />
+                                                                    <span className="truncate flex-1 text-left text-text-900">{l.name}</span>
                                                                     {isSelected && <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: l.hex }} />}
-                                                                </button>
+                                                                </Button>
                                                             )
                                                         })
                                                     )}
@@ -348,25 +366,36 @@ export default function PollEditTab({
                                 </div>
 
                                 {/* Options */}
-                                <div className="flex flex-col gap-2 pl-9 mt-2">
+                                <div className="flex flex-col gap-2 pl-8 mt-1">
                                     {q.options?.map((opt: any) => (
                                         <div key={opt.id} className="flex gap-2 items-center">
-                                            <input
+                                            <Input
                                                 type="text"
                                                 value={opt.name}
                                                 onChange={(e) => handleOptionChange(q.id, opt.id, e.target.value)}
                                                 placeholder="Odpowiedź..."
-                                                className="flex-1 bg-bg-100 border border-bg-300 text-text-900 rounded-md px-3 py-2 text-sm focus:outline-none focus:border-accent-500"
+                                                className="bg-bg-100"
                                             />
-                                            <button onClick={() => handleRemoveOption(q.id, opt.id)} className="p-2 text-text-500 hover:text-red-500 transition-colors">
+                                            <Button
+                                                type="button"
+                                                variant="ghost"
+                                                size="icon"
+                                                onClick={() => handleRemoveOption(q.id, opt.id)}
+                                            >
                                                 <Trash2 className="w-4 h-4" />
-                                            </button>
+                                            </Button>
                                         </div>
                                     ))}
 
-                                    <button onClick={() => handleAddOption(q.id)} className="w-full mt-2 py-2 border border-dashed border-bg-400 text-text-500 rounded-md text-sm font-medium hover:border-text-500 hover:text-text-700 transition-colors flex items-center justify-center gap-2">
-                                        <Plus className="w-4 h-4" /> Utwórz odpowiedź
-                                    </button>
+                                    <Button
+                                        type="button"
+                                        variant="secondary"
+                                        size="sm"
+                                        onClick={() => handleAddOption(q.id)}
+                                        className="w-full mt-2"
+                                    >
+                                        <Plus className="w-3.5 h-3.5" /> Utwórz odpowiedź
+                                    </Button>
                                 </div>
 
                             </div>

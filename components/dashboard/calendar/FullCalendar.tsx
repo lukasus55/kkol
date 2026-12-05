@@ -161,33 +161,37 @@ export default function FullCalendar({ user, onCollapse }: { user: any, onCollap
         <div className="flex items-center">
           <Button
             variant="secondary"
+            size="sm"
             onClick={handleToday}
-            className="!px-3 !py-1 text-xs sm:text-sm"
           >
             Dzisiaj
           </Button>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
-          <button
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
             onClick={handlePrevMonth}
             aria-label="Poprzedni miesiąc"
-            className="p-1.5 rounded-md text-text-700 hover:text-text-900 hover:bg-bg-300 transition-colors"
           >
-            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+            <ChevronLeft className="w-5 h-5" />
+          </Button>
 
           <h2 className="text-base sm:text-lg md:text-xl font-bold text-center text-text-900 capitalize tracking-wide whitespace-nowrap min-w-[140px] sm:min-w-[180px]">
             {MONTH_NAMES[currentDate.getMonth()]} {currentDate.getFullYear()}
           </h2>
 
-          <button
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
             onClick={handleNextMonth}
             aria-label="Następny miesiąc"
-            className="p-1.5 rounded-md text-text-700 hover:text-text-900 hover:bg-bg-300 transition-colors"
           >
-            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+            <ChevronRight className="w-5 h-5" />
+          </Button>
         </div>
 
         {/* Empty balancing spacer on desktop, hidden on mobile so controls don't get pushed off screen */}

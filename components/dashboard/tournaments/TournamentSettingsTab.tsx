@@ -4,6 +4,7 @@ import React from 'react';
 import { Input } from '../../ui/Input';
 import { Button } from '../../ui/Button';
 import { Tooltip } from '../../ui/Tooltip';
+import { SegmentedTabs } from '../../ui/SegmentedTabs';
 
 interface SettingsProps {
   info: any;
@@ -79,40 +80,33 @@ export function TournamentSettingsTab({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
         <div className="flex flex-col gap-1.5">
           <label className="text-[13px] font-normal text-text-700">Status turnieju</label>
-          <div className="flex gap-2">
-            <Button
-              type="button"
-              variant={!info.finished ? 'primary' : 'tertiary'}
-              onClick={() => setInfo({ ...info, finished: false })}
-              className="h-10 !py-0 flex-1"
-            >
-              W trakcie
-            </Button>
-            <Button
-              type="button"
-              variant={info.finished ? 'primary' : 'tertiary'}
-              onClick={() => setInfo({ ...info, finished: true })}
-              className="h-10 !py-0 flex-1"
-            >
-              Zakończony
-            </Button>
-          </div>
+          <SegmentedTabs
+            value={info.finished ? 'finished' : 'ongoing'}
+            onChange={(val) => setInfo({ ...info, finished: val === 'finished' })}
+            surface="card"
+            fullWidth
+            items={[
+              { id: 'ongoing', label: 'W trakcie' },
+              { id: 'finished', label: 'Zakończony' },
+            ]}
+          />
         </div>
 
         {isOwner && (
           <div className="flex flex-col gap-1.5">
             <label className="text-[13px] font-normal text-text-700">Tier turnieju</label>
-            <div className="flex gap-2">
+            <div className="flex gap-1.5">
               {['S', 'A', 'B', 'C'].map((t) => {
                 const isDisabled = t === 'S' && !isAdmin;
                 const btn = (
                   <Button
                     key={t}
                     type="button"
-                    variant={tier === t ? 'primary' : 'tertiary'}
+                    size="sm"
+                    variant={tier === t ? 'primary' : 'secondary'}
                     disabled={isDisabled}
                     onClick={() => onTierChange(t)}
-                    className={`w-10 h-10 !px-0 !py-0 font-bold ${isDisabled ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className="w-9 h-9 p-0 font-semibold"
                   >
                     {t}
                   </Button>
@@ -131,11 +125,11 @@ export function TournamentSettingsTab({
 
       {isOwner && (
         <div className="mt-2 p-4 border border-red-900/50 bg-red-950/20 rounded-md">
-          <h4 className="text-sm text-red-500 font-semibold mb-1.5">Strefa Niebezpieczna</h4>
+          <h4 className="text-sm text-red-400 font-semibold mb-1.5">Strefa Niebezpieczna</h4>
           <p className="text-xs text-text-700 mb-3">
             Usunięcie turnieju jest nieodwracalne. Usunie wszystkie wyniki i przypisania graczy.
           </p>
-          <Button variant="primary" className="!bg-red-500 hover:!bg-red-600 !text-white w-full" onClick={onDelete}>
+          <Button type="button" variant="danger" className="w-full" onClick={onDelete}>
             Usuń ten turniej
           </Button>
         </div>

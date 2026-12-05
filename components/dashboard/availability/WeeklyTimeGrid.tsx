@@ -195,14 +195,15 @@ export default function WeeklyTimeGrid({
           {!readOnly && (
             <Button
               variant="primary"
+              size="sm"
               onClick={() => {
                 const day = typeof selectedMobileDay === 'number' ? selectedMobileDay : 0;
                 setAddModalInitial({ dayIndex: day, startHour: 16, endHour: 18 });
                 setIsAddModalOpen(true);
               }}
-              className="hidden md:inline-flex text-sm py-1.5 px-3 gap-1.5"
+              className="hidden md:inline-flex"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-3.5 h-3.5" />
               <span>Dodaj blok</span>
             </Button>
           )}

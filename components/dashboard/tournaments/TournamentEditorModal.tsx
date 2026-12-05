@@ -6,6 +6,7 @@ import { Button } from '../../ui/Button';
 import { TournamentSettingsTab } from './TournamentSettingsTab';
 import { TournamentPlayersTab } from './TournamentPlayersTab';
 import { ConfirmationPopup } from '../../ui/ConfirmationPopup';
+import { SegmentedTabs } from '../../ui/SegmentedTabs';
 import { useUser } from '../UserProvider';
 import { useTournamentEditor } from './useTournamentEditor';
 
@@ -54,8 +55,8 @@ export function TournamentEditorModal({ isOpen, onClose, tournament, userRole, o
   });
 
   const Footer = (
-    <div className="flex justify-end gap-3 w-full">
-      <Button variant="secondary" onClick={onClose}>Anuluj</Button>
+    <div className="flex justify-end gap-2.5 w-full">
+      <Button variant="outline" onClick={onClose}>Anuluj</Button>
       <Button variant="primary" onClick={handleSave} isLoading={saving}>Zapisz zmiany</Button>
     </div>
   );
@@ -81,24 +82,14 @@ export function TournamentEditorModal({ isOpen, onClose, tournament, userRole, o
               Edytuj: {tournament.displayed_name}
             </span>
 
-            <div className="flex bg-bg-100 rounded-md p-1 gap-1 self-start sm:self-auto shrink-0">
-              <Button
-                type="button"
-                variant="tertiary"
-                className={`!px-3 !py-1 !text-xs font-medium !border-0 ${activeTab === 'players' ? '!bg-bg-300 !text-text-900' : '!bg-transparent !text-text-500 hover:!text-text-900'}`}
-                onClick={() => setActiveTab('players')}
-              >
-                Uczestnicy
-              </Button>
-              <Button
-                type="button"
-                variant="tertiary"
-                className={`!px-3 !py-1 !text-xs font-medium !border-0 ${activeTab === 'settings' ? '!bg-bg-300 !text-text-900' : '!bg-transparent !text-text-500 hover:!text-text-900'}`}
-                onClick={() => setActiveTab('settings')}
-              >
-                Ustawienia
-              </Button>
-            </div>
+            <SegmentedTabs
+              value={activeTab}
+              onChange={setActiveTab}
+              items={[
+                { id: 'players', label: 'Uczestnicy' },
+                { id: 'settings', label: 'Ustawienia' },
+              ]}
+            />
           </div>
         }
         footer={Footer}

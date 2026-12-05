@@ -202,17 +202,18 @@ export function TriviaTab() {
           </p>
           {search.trim() || statusFilter !== 'all' ? (
             <Button
-              variant="secondary"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 setSearch('');
                 setStatusFilter('all');
               }}
-              className="mt-2 text-xs"
+              className="mt-2"
             >
               Wyczyść filtry
             </Button>
           ) : (
-            <Button variant="primary" onClick={handleOpenAdd} className="mt-2 text-xs">
+            <Button variant="primary" size="sm" onClick={handleOpenAdd} className="mt-2">
               Dodaj ciekawostkę
             </Button>
           )}

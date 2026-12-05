@@ -134,7 +134,7 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
           {sessions.length > 0 && (
             <Button
               variant="danger"
-              className="text-xs py-1.5"
+              size="sm"
               onClick={handleRevokeAll}
               isLoading={actionLoading === 'all'}
             >
@@ -189,7 +189,8 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
 
                 <Button
                   variant="danger"
-                  className="text-xs py-1 px-2.5 shrink-0"
+                  size="sm"
+                  className="shrink-0"
                   onClick={() => handleRevokeSingle(sess.id)}
                   isLoading={actionLoading === sess.id}
                 >
@@ -201,7 +202,7 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
         </div>
 
         <div className="flex items-center justify-end pt-3 border-t border-bg-300">
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             Zamknij
           </Button>
         </div>
