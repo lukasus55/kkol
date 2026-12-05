@@ -124,7 +124,7 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
       maxWidth="max-w-xl"
       height="h-[550px]"
     >
-      <div className="p-4 sm:p-6 flex flex-col gap-4 h-full overflow-hidden">
+      <div className="flex flex-col gap-4 h-full overflow-hidden">
         {/* Top summary & Bulk Action */}
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-bg-300">
           <span className="text-sm text-text-700">
@@ -134,7 +134,7 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
           {sessions.length > 0 && (
             <Button
               variant="danger"
-              className="text-xs py-1.5"
+              size="sm"
               onClick={handleRevokeAll}
               isLoading={actionLoading === 'all'}
             >
@@ -189,7 +189,8 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
 
                 <Button
                   variant="danger"
-                  className="text-xs py-1 px-2.5 shrink-0"
+                  size="sm"
+                  className="shrink-0"
                   onClick={() => handleRevokeSingle(sess.id)}
                   isLoading={actionLoading === sess.id}
                 >
@@ -201,7 +202,7 @@ export function UserSessionsModal({ user, isOpen, onClose }: UserSessionsModalPr
         </div>
 
         <div className="flex items-center justify-end pt-3 border-t border-bg-300">
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="outline" onClick={onClose}>
             Zamknij
           </Button>
         </div>

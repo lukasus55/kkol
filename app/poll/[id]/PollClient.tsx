@@ -11,6 +11,7 @@ import PollSettingsModal from '@/components/polls/PollSettingsModal';
 import PollLabelsModal from '@/components/polls/PollLabelsModal';
 import { Tooltip } from '@/components/ui/Tooltip';
 import { useToast } from '@/components/ui/ToastProvider';
+import { Button } from '@/components/ui/Button';
 // We will import ResultsTab in Stage 3
 
 export default function PollClient() {
@@ -298,14 +299,16 @@ export default function PollClient() {
 
       {/* UNSAVED CHANGES BAR (Floating) */}
       {(isAnswersDirty || isQuestionsDirty || isClosingModal) && (
-        <div className={`fixed bottom-24 left-1/2 -translate-x-1/2 p-4 md:px-6 md:py-5 w-[90vw] md:w-auto max-w-[600px] rounded-xl shadow-2xl flex items-center justify-between gap-4 md:gap-6 z-[100] transition-colors duration-300 ${isClosingModal ? 'animate-bounce-out' : 'animate-bounce-in'} ${shakeModal ? 'bg-danger-500 border border-danger-600' : 'bg-bg-200 border border-bg-400'}`}>
-          <span className={`font-medium transition-colors duration-300 text-sm md:text-base ${shakeModal ? 'text-bg-100' : 'text-text-700'}`}>
+        <div className={`fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-3 md:px-5 md:py-3.5 w-[90vw] md:w-auto max-w-[600px] rounded-md flex items-center justify-between gap-4 md:gap-6 z-[100] transition-colors duration-300 ${isClosingModal ? 'animate-bounce-out' : 'animate-bounce-in'} ${shakeModal ? 'bg-danger-500 border border-danger-600' : 'bg-bg-200 border border-bg-300'}`}>
+          <span className={`font-medium transition-colors duration-300 text-sm ${shakeModal ? 'text-bg-100' : 'text-text-700'}`}>
             <span className="md:hidden">Niezapisane zmiany</span>
             <span className="hidden md:inline">Uważaj - masz niezapisane zmiany!</span>
           </span>
-          <div className="flex gap-3">
-            <button 
-                className="btn_tertiary bg-transparent text-text-500 hover:text-text-900 border-none px-5 py-2.5"
+          <div className="flex gap-2.5">
+            <Button
+                type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => {
                   closeModal(() => {
                       if (mode === 'vote') {
@@ -317,9 +320,11 @@ export default function PollClient() {
                 }}
             >
                 Resetuj
-            </button>
-            <button 
-                className="btn_primary px-6 py-2.5 bg-accent-500 text-bg-100 hover:bg-accent-600 font-bold rounded-md flex items-center gap-2"
+            </Button>
+            <Button
+                type="button"
+                variant="primary"
+                size="sm"
                 onClick={async () => {
                   if (mode === 'vote') {
                       addToast({ message: "Odpowiedzi zostały pomyślnie zapisane", type: "success" });
@@ -369,8 +374,8 @@ export default function PollClient() {
                   }
                 }}
             >
-                <Save className="w-4 h-4" /> Zapisz
-            </button>
+                <Save className="w-3.5 h-3.5" /> Zapisz
+            </Button>
           </div>
         </div>
       )}

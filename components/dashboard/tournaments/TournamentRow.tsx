@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { MoreHorizontal, CheckCircle2, MinusCircle } from 'lucide-react';
-import { TournamentActionsMenu } from './TournamentActionsMenu';
+import { CheckCircle2, MinusCircle, ArrowUpRight, Edit, CalendarDays, LogOut } from 'lucide-react';
 import { TournamentEditorModal } from './TournamentEditorModal';
 import { TournamentEventsModal } from './TournamentEventsModal';
 import { ConfirmationPopup } from '../../ui/ConfirmationPopup';
 import { useToast } from '../../ui/ToastProvider';
 import { TierBadge } from '../../ui/TierBadge';
+import { ActionMenu } from '../../ui/ActionMenu';
 
 interface TournamentRowProps {
   tournament: any;
@@ -18,7 +18,6 @@ interface TournamentRowProps {
 
 export function TournamentRow({ tournament, userRole, canManage, onRefresh }: TournamentRowProps) {
   const router = useRouter();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(false);
   const [leaveConfirmOpen, setLeaveConfirmOpen] = useState(false);
@@ -27,23 +26,14 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
 
   const isFinished = tournament.finished;
   const name = tournament.displayed_name;
-  const pageExists = tournament.page_exists;
+  const hasPage = Boolean(tournament.page_exists && tournament.page_url);
   const pageUrl = tournament.page_url;
 
-  const handleEdit = () => {
-    setEditorOpen(true);
-  };
-
-  const handleEvents = () => {
-    setEventsOpen(true);
-  };
-
-  const handleLeave = () => {
-    setLeaveConfirmOpen(true);
-  };
+  const canEdit = canManage !== undefined ? canManage : (userRole === 'owner' || userRole === 'manager' || userRole === 'admin');
+  const canLeave = userRole !== 'owner';
 
   const handleRowClick = () => {
-    if (pageExists && pageUrl) {
+    if (hasPage) {
       router.push(`/${pageUrl}`);
     }
   };
@@ -53,7 +43,7 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
       const res = await fetch('/api/tournament_leave', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tournamentId: tournament.id })
+        body: JSON.stringify({ tournamentId: tournament.id }),
       });
       if (res.ok) {
         addToast({ type: 'success', message: `Pomyślnie opuszczono turniej ${name}.` });
@@ -72,9 +62,11 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
     <>
       <div
         onClick={handleRowClick}
-        className={`flex items-center justify-between bg-bg-200 rounded-md p-4 sm:p-5 hover:bg-bg-300 transition-colors group relative ${pageExists ? 'cursor-pointer' : ''}`}
+        className={`flex items-center justify-between bg-bg-200 rounded-md min-h-[76px] px-4 py-3.5 sm:px-5 sm:py-4 gap-4 transition-colors relative ${
+          hasPage ? 'hover:bg-bg-300 cursor-pointer group' : ''
+        }`}
       >
-        <div className="flex items-center gap-4 min-w-0">
+        <div className="flex items-center gap-3.5 min-w-0">
           {/* Status Icon */}
           <div className="flex-shrink-0" title={isFinished ? 'Zakończony' : 'W trakcie'}>
             {isFinished ? (
@@ -85,18 +77,19 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
           </div>
 
           {/* Info */}
-          <div className="flex flex-col gap-1.5 min-w-0">
+          <div className="flex flex-col gap-1 min-w-0">
             <div className="min-w-0">
-              {pageExists ? (
+              {hasPage ? (
                 <Link
                   href={`/${pageUrl}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="font-bold text-text-900 text-[15px] transition-colors underline-offset-4 group-hover:underline truncate block"
+                  className="font-semibold text-text-900 text-sm sm:text-[15px] leading-snug transition-colors inline-flex items-center gap-1 max-w-full"
                 >
-                  {name}
+                  <span className="truncate">{name}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-text-500 group-hover:text-text-900 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                 </Link>
               ) : (
-                <span className="font-bold text-text-900 text-[15px] truncate block">
+                <span className="font-semibold text-text-900 text-sm sm:text-[15px] leading-snug truncate block">
                   {name}
                 </span>
               )}
@@ -107,35 +100,39 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
           </div>
         </div>
 
-        <div className="flex items-center gap-3 sm:gap-4 relative flex-shrink-0" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-3 flex-shrink-0" onClick={(e) => e.stopPropagation()}>
           {/* User Role */}
-          <div className="text-[12px] text-text-700 font-medium tracking-wide uppercase">
+          <span className="text-xs text-text-500 font-medium tracking-wide uppercase">
             {userRole === 'owner' ? 'Właściciel' : userRole === 'manager' ? 'Manager' : userRole === 'admin' ? 'Administrator' : userRole}
-          </div>
+          </span>
 
-          {/* More Actions Button */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setMenuOpen(!menuOpen);
-            }}
-            className="text-text-700 hover:text-text-900 transition-colors p-1.5 rounded-md hover:bg-bg-400/50"
-            aria-label="Więcej opcji"
-          >
-            <MoreHorizontal className="w-5 h-5" />
-          </button>
-
-          {menuOpen && (
-            <TournamentActionsMenu
-              userRole={userRole}
-              canManage={canManage}
-              onEdit={handleEdit}
-              onEvents={handleEvents}
-              onLeave={handleLeave}
-              closeMenu={() => setMenuOpen(false)}
-            />
-          )}
+          <ActionMenu
+            ariaLabel="Opcje turnieju"
+            items={[
+              {
+                id: 'edit',
+                label: 'Edytuj turniej',
+                icon: <Edit className="w-4 h-4 text-text-500" />,
+                onClick: () => setEditorOpen(true),
+                hidden: !canEdit,
+              },
+              {
+                id: 'events',
+                label: 'Wydarzenia',
+                icon: <CalendarDays className="w-4 h-4 text-text-500" />,
+                onClick: () => setEventsOpen(true),
+              },
+              {
+                id: 'leave',
+                label: 'Opuść turniej',
+                icon: <LogOut className="w-4 h-4" />,
+                variant: 'danger',
+                dividerBefore: true,
+                onClick: () => setLeaveConfirmOpen(true),
+                hidden: !canLeave,
+              },
+            ]}
+          />
         </div>
       </div>
 
@@ -158,6 +155,7 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
         title="Opuszczanie turnieju"
         message={`Czy na pewno chcesz opuścić turniej ${name}?`}
         confirmText="Opuść turniej"
+        confirmVariant="danger"
         onConfirm={confirmLeave}
         onClose={() => setLeaveConfirmOpen(false)}
       />

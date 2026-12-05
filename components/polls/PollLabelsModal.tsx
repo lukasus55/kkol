@@ -3,6 +3,7 @@ import { X, Tag, Plus, Edit2, Trash2, AlertCircle, Save } from 'lucide-react';
 import { HexColorPicker } from 'react-colorful';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
+import { Input } from '../ui/Input';
 import { ConfirmationPopup } from '../ui/ConfirmationPopup';
 import { useToast } from '../ui/ToastProvider';
 
@@ -152,11 +153,11 @@ export default function PollLabelsModal({ pollId, labels, isOpen, onClose, onSuc
             }
             footer={
                 <div className="flex justify-end w-full">
-                    <Button variant="primary" onClick={onClose}>Gotowe</Button>
+                    <Button variant="outline" onClick={onClose}>Zamknij</Button>
                 </div>
             }
         >
-            <div className="flex flex-col gap-5 py-2">
+            <div className="flex flex-col gap-5">
                 {error && (
                     <div className="p-3 rounded-md bg-danger-500/10 border border-danger-500 text-danger-500 text-sm flex items-center gap-2 shrink-0">
                         <AlertCircle className="w-4 h-4 shrink-0" />
@@ -170,14 +171,14 @@ export default function PollLabelsModal({ pollId, labels, isOpen, onClose, onSuc
                         <h3 className="font-semibold text-text-900">Etykiety w tej ankiecie</h3>
                         <Button 
                             variant="secondary"
+                            size="sm"
                             onClick={() => {
                                 setEditingId('NEW');
                                 setEditForm({ name: '', description: '', hex: '#6366f1' });
                             }}
                             disabled={editingId === 'NEW'}
-                            className="!py-1.5 !px-3 !text-sm flex items-center gap-1.5 disabled:opacity-50"
                         >
-                            <Plus className="w-4 h-4" /> Nowa etykieta
+                            <Plus className="w-3.5 h-3.5" /> Nowa etykieta
                         </Button>
                     </div>
 
@@ -207,24 +208,20 @@ export default function PollLabelsModal({ pollId, labels, isOpen, onClose, onSuc
                                                 {showColorPicker && (
                                                     <div className="absolute z-10 top-16 left-0">
                                                         <div className="fixed inset-0" onClick={() => setShowColorPicker(false)} />
-                                                        <div className="relative bg-bg-100 p-2 rounded-md shadow-xl border border-bg-300">
+                                                        <div className="relative bg-bg-100 p-2 rounded-md border border-bg-300">
                                                             <HexColorPicker color={editForm.hex} onChange={(c) => setEditForm({...editForm, hex: c})} />
                                                         </div>
                                                     </div>
                                                 )}
                                             </div>
-                                            <div className="flex flex-col gap-1 flex-1">
-                                                <label className="text-xs font-semibold text-text-500">Nazwa</label>
-                                                <input type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} placeholder="Np. Frontend" className="input_base text-sm py-2.5 cursor-text" />
+                                            <div className="flex-1">
+                                                <Input label="Nazwa" type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} placeholder="Np. Frontend" />
                                             </div>
                                         </div>
-                                        <div className="flex flex-col gap-1">
-                                            <label className="text-xs font-semibold text-text-500">Opis (opcjonalnie)</label>
-                                            <input type="text" value={editForm.description} onChange={e => setEditForm({...editForm, description: e.target.value})} placeholder="Krótki opis do czego służy etykieta..." className="input_base text-sm py-2.5 cursor-text" />
-                                        </div>
+                                        <Input label="Opis (opcjonalnie)" type="text" value={editForm.description} onChange={e => setEditForm({...editForm, description: e.target.value})} placeholder="Krótki opis do czego służy etykieta..." />
                                         <div className="flex gap-2 justify-end mt-2">
-                                            <Button variant="secondary" onClick={resetForm} className="!py-2 !px-4 !text-sm cursor-pointer">Anuluj</Button>
-                                            <Button variant="primary" onClick={handleSave} isLoading={loading} className="!py-2 !px-4 !text-sm flex items-center gap-1.5 cursor-pointer"><Save className="w-4 h-4"/> Zapisz</Button>
+                                            <Button variant="outline" size="sm" onClick={resetForm}>Anuluj</Button>
+                                            <Button variant="primary" size="sm" onClick={handleSave} isLoading={loading}><Save className="w-3.5 h-3.5"/> Zapisz</Button>
                                         </div>
                                     </div>
                                 ) : (
@@ -242,12 +239,12 @@ export default function PollLabelsModal({ pollId, labels, isOpen, onClose, onSuc
 
                                         {/* ACTIONS */}
                                         <div className="flex gap-1 shrink-0 pl-5 md:pl-0">
-                                            <button onClick={() => startEditing(label)} className="p-1.5 text-text-500 hover:text-accent-500 hover:bg-bg-200 rounded transition-colors cursor-pointer">
+                                            <Button type="button" variant="ghost" size="icon" onClick={() => startEditing(label)}>
                                                 <Edit2 className="w-4 h-4" />
-                                            </button>
-                                            <button onClick={() => handleDeleteRequest(label.id)} className="p-1.5 text-text-500 hover:text-danger-500 hover:bg-danger-500/10 rounded transition-colors cursor-pointer">
+                                            </Button>
+                                            <Button type="button" variant="ghost" size="icon" onClick={() => handleDeleteRequest(label.id)}>
                                                 <Trash2 className="w-4 h-4" />
-                                            </button>
+                                            </Button>
                                         </div>
                                     </>
                                 )}
@@ -270,24 +267,20 @@ export default function PollLabelsModal({ pollId, labels, isOpen, onClose, onSuc
                                         {showColorPicker && (
                                             <div className="absolute z-10 top-16 left-0">
                                                 <div className="fixed inset-0" onClick={() => setShowColorPicker(false)} />
-                                                <div className="relative bg-bg-100 p-2 rounded-md shadow-xl border border-bg-300">
+                                                <div className="relative bg-bg-100 p-2 rounded-md border border-bg-300">
                                                     <HexColorPicker color={editForm.hex} onChange={(c) => setEditForm({...editForm, hex: c})} />
                                                 </div>
                                             </div>
                                         )}
                                     </div>
-                                    <div className="flex flex-col gap-1 flex-1">
-                                        <label className="text-xs font-semibold text-text-500">Nazwa</label>
-                                        <input type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} placeholder="Np. Frontend" className="input_base text-sm py-2.5 cursor-text" />
+                                    <div className="flex-1">
+                                        <Input label="Nazwa" type="text" value={editForm.name} onChange={e => setEditForm({...editForm, name: e.target.value})} placeholder="Np. Frontend" />
                                     </div>
                                 </div>
-                                <div className="flex flex-col gap-1">
-                                    <label className="text-xs font-semibold text-text-500">Opis (opcjonalnie)</label>
-                                    <input type="text" value={editForm.description} onChange={e => setEditForm({...editForm, description: e.target.value})} placeholder="Krótki opis do czego służy etykieta..." className="input_base text-sm py-2.5 cursor-text" />
-                                </div>
+                                <Input label="Opis (opcjonalnie)" type="text" value={editForm.description} onChange={e => setEditForm({...editForm, description: e.target.value})} placeholder="Krótki opis do czego służy etykieta..." />
                                 <div className="flex gap-2 justify-end mt-2">
-                                    <Button variant="secondary" onClick={resetForm} className="!py-2 !px-4 !text-sm cursor-pointer">Anuluj</Button>
-                                    <Button variant="primary" onClick={handleSave} isLoading={loading} className="!py-2 !px-4 !text-sm flex items-center gap-1.5 cursor-pointer"><Plus className="w-4 h-4"/> Utwórz Etykietę</Button>
+                                    <Button variant="outline" size="sm" onClick={resetForm}>Anuluj</Button>
+                                    <Button variant="primary" size="sm" onClick={handleSave} isLoading={loading}><Plus className="w-3.5 h-3.5"/> Utwórz etykietę</Button>
                                 </div>
                             </div>
                         )}
@@ -300,6 +293,7 @@ export default function PollLabelsModal({ pollId, labels, isOpen, onClose, onSuc
                 title="Usuń etykietę"
                 message="Czy na pewno chcesz usunąć tę etykietę? Zostanie ona usunięta ze wszystkich pytań. Ta akcja jest nieodwracalna."
                 confirmText="Usuń"
+                confirmVariant="danger"
                 onConfirm={confirmDelete}
                 onClose={() => setLabelToDelete(null)}
             />

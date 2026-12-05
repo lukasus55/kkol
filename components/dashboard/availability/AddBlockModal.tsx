@@ -79,8 +79,8 @@ export const AddBlockModal: React.FC<AddBlockModalProps> = ({
       maxWidth="max-w-md"
       height="h-auto"
       footer={
-        <div className="flex justify-end gap-3">
-          <Button variant="secondary" onClick={onClose}>
+        <div className="flex justify-end gap-2.5">
+          <Button variant="outline" onClick={onClose}>
             Anuluj
           </Button>
           <Button variant="primary" onClick={handleSubmit}>

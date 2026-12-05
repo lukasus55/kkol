@@ -60,8 +60,8 @@ export function TriviaCard({ trivia, onEdit, onDelete, onToggleUsed }: TriviaCar
           <div className="flex items-center gap-2">
             <span className="text-xs text-text-500 font-semibold">#{trivia.id}</span>
             <Button
-              variant="secondary"
-              className="py-1 px-2 text-xs flex items-center gap-1 border-bg-400"
+              variant="ghost"
+              size="sm"
               onClick={handleCopy}
               title="Skopiuj treść do schowka"
             >
@@ -101,7 +101,7 @@ export function TriviaCard({ trivia, onEdit, onDelete, onToggleUsed }: TriviaCar
         <div className="flex items-center gap-2">
           <Button
             variant="secondary"
-            className="text-xs py-1.5 px-2.5 flex items-center gap-1.5"
+            size="sm"
             onClick={() => onToggleUsed(trivia)}
             title={trivia.is_used ? 'Cofnij status do oczekujących' : 'Oznacz ciekawostkę jako wysłaną na Discordzie'}
           >
@@ -120,7 +120,7 @@ export function TriviaCard({ trivia, onEdit, onDelete, onToggleUsed }: TriviaCar
 
           <Button
             variant="secondary"
-            className="text-xs py-1.5 px-2.5 flex items-center gap-1.5"
+            size="sm"
             onClick={() => onEdit(trivia)}
             title="Edytuj treść ciekawostki"
           >
@@ -130,7 +130,7 @@ export function TriviaCard({ trivia, onEdit, onDelete, onToggleUsed }: TriviaCar
 
           <Button
             variant="danger"
-            className="text-xs py-1.5 px-2.5 flex items-center gap-1.5"
+            size="sm"
             onClick={() => onDelete(trivia)}
             title="Usuń tę ciekawostkę"
           >

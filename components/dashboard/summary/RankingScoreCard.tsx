@@ -12,30 +12,20 @@ interface RankingScoreCardProps {
   leaderboardContext: { player: SummaryRankingPlayer; rank: number }[];
 }
 
-export function RankingScoreCard({ currentUserId, userRank, userScore, leaderboardContext }: RankingScoreCardProps) {
+export function RankingScoreCard({ currentUserId, leaderboardContext }: RankingScoreCardProps) {
   return (
     <div className="w-full bg-bg-200 rounded-md p-5 sm:p-6 flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-bg-300">
-        <div className="flex items-center gap-2.5">
-          <Award className="w-5 h-5 text-white" />
-          <h2 className="text-base sm:text-lg font-bold text-white tracking-wide leading-tight">
-            Ranking KKOL
-          </h2>
-        </div>
-
-        <Link
-          href="/ranking"
-          className="flex items-center gap-1 text-xs font-semibold text-text-500 hover:text-white transition-colors group"
-        >
-          <span>Pełny ranking</span>
-          <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+      <div className="flex items-center gap-2.5 pb-3.5 mb-3.5 border-b border-bg-300">
+        <Award className="w-5 h-5 text-white shrink-0" />
+        <h2 className="text-base sm:text-lg font-bold text-white tracking-wide leading-tight">
+          Ranking KKOL
+        </h2>
       </div>
 
       {/* Mini Leaderboard Context */}
       {leaderboardContext.length > 0 && (
-        <div className="flex flex-col pt-3 border-t border-bg-300">
+        <div className="flex flex-col">
           <div className="flex items-center justify-between text-[11px] font-semibold text-text-500 uppercase tracking-wider mb-2 px-1">
             <span>Najbliżsi rywale</span>
             <span>Punkty</span>
@@ -47,8 +37,9 @@ export function RankingScoreCard({ currentUserId, userRank, userScore, leaderboa
                 <Link
                   key={player.id}
                   href={`/player/${player.id}`}
-                  className={`flex items-center justify-between py-2 px-2.5 rounded-md transition-colors group ${isCurrentUser ? 'bg-bg-300 text-white font-semibold' : 'hover:bg-bg-300 text-text-700'
-                    }`}
+                  className={`flex items-center justify-between py-2 px-2.5 -mx-2.5 rounded-md transition-colors group ${
+                    isCurrentUser ? 'bg-bg-300 text-white font-semibold' : 'hover:bg-bg-300 text-text-700'
+                  }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span className={`w-4 text-center text-xs font-semibold ${isCurrentUser ? 'font-bold text-white' : 'text-text-500'}`}>
@@ -59,13 +50,16 @@ export function RankingScoreCard({ currentUserId, userRank, userScore, leaderboa
                       alt={player.name}
                       className="w-5 h-5 rounded-full object-cover shrink-0"
                     />
-                    <span className={`truncate max-w-[140px] sm:max-w-[200px] text-xs sm:text-sm group-hover:underline ${isCurrentUser ? 'font-bold text-white' : 'text-text-900 group-hover:text-white'}`}>
+                    <span className={`truncate max-w-[140px] sm:max-w-[200px] text-xs sm:text-sm ${isCurrentUser ? 'font-bold text-white' : 'text-text-900 group-hover:text-white'}`}>
                       {player.name}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0 text-xs">
-                    <span className={`font-bold ${isCurrentUser ? 'text-white' : 'text-text-900'}`}>{player.ranking}</span>
-                    <span className="text-[11px] text-text-500">pkt</span>
+                  <div className="flex items-center gap-2 shrink-0 text-xs">
+                    <div className="flex items-center gap-1">
+                      <span className={`font-bold ${isCurrentUser ? 'text-white' : 'text-text-900'}`}>{player.ranking}</span>
+                      <span className="text-[11px] text-text-500">pkt</span>
+                    </div>
+                    <ChevronRight className="w-3.5 h-3.5 text-text-500 group-hover:text-text-900 transition-transform group-hover:translate-x-0.5 shrink-0" />
                   </div>
                 </Link>
               );

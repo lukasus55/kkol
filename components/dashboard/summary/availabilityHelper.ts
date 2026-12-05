@@ -1,11 +1,29 @@
-import { LiveAvailabilityStatus } from './types';
+import { LiveAvailabilityStatus, SummaryFriendAvailability } from './types';
 
-export function computeLiveStatus(
+function timeToHours(timeStr?: string): number {
+  const [h, m] = (timeStr || '0:0').split(':').map(Number);
+  return (h || 0) + (m || 0) / 60;
+}
+
+function formatHours(hourNum: number): string {
+  const totalMinutes = Math.round(hourNum * 60);
+  const h = Math.floor(totalMinutes / 60);
+  const m = totalMinutes % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+export interface LiveAvailabilityInfo {
+  status: LiveAvailabilityStatus;
+  until: string | null;
+  nextStart: string | null;
+}
+
+export function computeLiveStatusWithTimeframe(
   playerId: string,
   defaults: any[],
   overrides: any[],
   now: Date = new Date()
-): LiveAvailabilityStatus {
+): LiveAvailabilityInfo {
   const currentDayStr = now.toISOString().split('T')[0];
   const currentDayOfWeek = now.getDay() === 0 ? 7 : now.getDay();
   const currentHourNum = now.getHours() + now.getMinutes() / 60;
@@ -14,38 +32,57 @@ export function computeLiveStatus(
     (o) => o.player_id === playerId && o.specific_date?.split('T')[0] === currentDayStr
   );
 
-  if (playerOverrides.length > 0) {
-    const activeOverride = playerOverrides.find((o) => {
-      if (o.start_time === '00:00:00' && o.end_time === '00:00:00') return false;
-      const [sh, sm] = (o.start_time || '0:0').split(':').map(Number);
-      const [eh, em] = (o.end_time || '0:0').split(':').map(Number);
-      const shNum = sh + (sm || 0) / 60;
-      const ehNum = eh + (em || 0) / 60;
-      return currentHourNum >= shNum && currentHourNum < ehNum;
-    });
+  const rawBlocks =
+    playerOverrides.length > 0
+      ? playerOverrides
+      : defaults.filter((d) => d.player_id === playerId && d.day_of_week === currentDayOfWeek);
 
-    if (activeOverride) return activeOverride.status as LiveAvailabilityStatus;
-    return 'unavailable';
+  const blocks = rawBlocks
+    .filter((b) => !(b.start_time === '00:00:00' && b.end_time === '00:00:00'))
+    .map((b) => ({
+      sh: timeToHours(b.start_time),
+      eh: timeToHours(b.end_time),
+      status: b.status as LiveAvailabilityStatus,
+    }))
+    .filter((b) => b.eh > b.sh)
+    .sort((a, b) => a.sh - b.sh);
+
+  const activeIdx = blocks.findIndex((b) => currentHourNum >= b.sh && currentHourNum < b.eh);
+  if (activeIdx >= 0) {
+    const active = blocks[activeIdx];
+    let mergedEnd = active.eh;
+    for (let i = activeIdx + 1; i < blocks.length; i++) {
+      if (blocks[i].status === active.status && blocks[i].sh <= mergedEnd + 0.01) {
+        mergedEnd = Math.max(mergedEnd, blocks[i].eh);
+      } else {
+        break;
+      }
+    }
+    return {
+      status: active.status,
+      until: formatHours(mergedEnd),
+      nextStart: null,
+    };
   }
 
-  const playerDefaults = defaults.filter(
-    (d) => d.player_id === playerId && d.day_of_week === currentDayOfWeek
+  const nextBlock = blocks.find(
+    (b) => b.sh > currentHourNum && (b.status === 'available' || b.status === 'maybe')
   );
 
-  if (playerDefaults.length > 0) {
-    const activeDefault = playerDefaults.find((d) => {
-      const [sh, sm] = (d.start_time || '0:0').split(':').map(Number);
-      const [eh, em] = (d.end_time || '0:0').split(':').map(Number);
-      const shNum = sh + (sm || 0) / 60;
-      const ehNum = eh + (em || 0) / 60;
-      return currentHourNum >= shNum && currentHourNum < ehNum;
-    });
+  return {
+    status: 'unavailable',
+    until: null,
+    nextStart: nextBlock ? formatHours(nextBlock.sh) : null,
+  };
+}
 
-    if (activeDefault) return activeDefault.status as LiveAvailabilityStatus;
-    return 'unavailable';
-  }
-
-  return 'unavailable';
+export function computeLiveStatus(
+  playerId: string,
+  defaults: any[],
+  overrides: any[],
+  now: Date = new Date()
+): LiveAvailabilityStatus {
+  return computeLiveStatusWithTimeframe(playerId, defaults, overrides, now).status;
 }
 
 export function getStatusDetails(status: LiveAvailabilityStatus) {
@@ -54,41 +91,42 @@ export function getStatusDetails(status: LiveAvailabilityStatus) {
       return {
         label: 'Dostępny',
         dotClass: 'bg-emerald-400',
-        textClass: 'text-emerald-400 font-semibold'
+        textClass: 'text-emerald-400 font-medium',
       };
     case 'maybe':
       return {
         label: 'Być może',
         dotClass: 'bg-amber-400',
-        textClass: 'text-amber-400 font-semibold'
+        textClass: 'text-amber-400 font-medium',
       };
     case 'unavailable':
     default:
       return {
         label: 'Niedostępny',
         dotClass: 'bg-text-500',
-        textClass: 'text-text-500 font-medium'
+        textClass: 'text-text-500 font-medium',
       };
   }
 }
 
 export async function fetchAvailabilitySummary(user: any): Promise<{
   userStatus: LiveAvailabilityStatus;
-  friends: import('./types').SummaryFriendAvailability[];
+  userStatusInfo: LiveAvailabilityInfo;
+  friends: SummaryFriendAvailability[];
 }> {
   try {
     const [ownRes, sharedRes] = await Promise.all([
       fetch('/api/availability_get').catch(() => null),
-      fetch('/api/availability_shared').catch(() => null)
+      fetch('/api/availability_shared').catch(() => null),
     ]);
 
-    let userStatus: LiveAvailabilityStatus = 'unavailable';
+    let userStatusInfo: LiveAvailabilityInfo = { status: 'unavailable', until: null, nextStart: null };
     if (ownRes && ownRes.ok) {
       const ownData = await ownRes.json();
-      userStatus = computeLiveStatus(user.id, ownData.defaults || [], ownData.overrides || []);
+      userStatusInfo = computeLiveStatusWithTimeframe(user.id, ownData.defaults || [], ownData.overrides || []);
     }
 
-    let friends: import('./types').SummaryFriendAvailability[] = [];
+    let friends: SummaryFriendAvailability[] = [];
     if (sharedRes && sharedRes.ok) {
       const sharedData = await sharedRes.json();
       const rawFriends = sharedData.friends || [];
@@ -101,19 +139,23 @@ export async function fetchAvailabilitySummary(user: any): Promise<{
         pfpSrc: f.pfp_base64
           ? (f.pfp_base64.startsWith('data:image') ? f.pfp_base64 : 'data:image/jpeg;base64,' + f.pfp_base64)
           : '/img/default_pfp.webp',
-        status: computeLiveStatus(f.id, defaults, overrides)
+        status: computeLiveStatus(f.id, defaults, overrides),
       }));
 
       const priority: Record<LiveAvailabilityStatus, number> = {
         available: 0,
         maybe: 1,
-        unavailable: 2
+        unavailable: 2,
       };
       friends.sort((a, b) => (priority[a.status] ?? 2) - (priority[b.status] ?? 2));
     }
 
-    return { userStatus, friends };
+    return { userStatus: userStatusInfo.status, userStatusInfo, friends };
   } catch {
-    return { userStatus: 'unavailable', friends: [] };
+    return {
+      userStatus: 'unavailable',
+      userStatusInfo: { status: 'unavailable', until: null, nextStart: null },
+      friends: [],
+    };
   }
 }

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Trophy, ChevronRight } from 'lucide-react';
+import { Trophy, ArrowUpRight } from 'lucide-react';
 import { SummaryTournament } from './types';
 import { TierBadge } from '@/components/ui/TierBadge';
 
@@ -15,21 +15,11 @@ export function RecentTournamentsCard({ currentUserId, tournaments }: RecentTour
   return (
     <div className="w-full bg-bg-200 rounded-md p-5 sm:p-6 flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-bg-300">
-        <div className="flex items-center gap-2.5">
-          <Trophy className="w-5 h-5 text-white" />
-          <h2 className="text-base sm:text-lg font-bold text-white tracking-wide leading-tight">
-            Moje Rozgrywki
-          </h2>
-        </div>
-
-        <Link
-          href="/dashboard/tournaments"
-          className="flex items-center gap-1 text-xs font-semibold text-text-500 hover:text-white transition-colors group"
-        >
-          <span>Wszystkie</span>
-          <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+      <div className="flex items-center gap-2.5 pb-3.5 mb-3.5 border-b border-bg-300">
+        <Trophy className="w-5 h-5 text-white shrink-0" />
+        <h2 className="text-base sm:text-lg font-bold text-white tracking-wide leading-tight">
+          Moje Rozgrywki
+        </h2>
       </div>
 
       {/* List */}
@@ -41,26 +31,26 @@ export function RecentTournamentsCard({ currentUserId, tournaments }: RecentTour
         <div className="flex flex-col divide-y divide-bg-300">
           {tournaments.slice(0, 5).map((t) => {
             const standings = t.standings || [];
-            const userStanding = standings.find(s => s.id === currentUserId);
+            const userStanding = standings.find((s) => s.id === currentUserId);
             const rawPosition = userStanding?.position;
-            const hasPosition = rawPosition && rawPosition !== '-' && !isNaN(Number(rawPosition)) && Number(rawPosition) > 0;
+            const hasPosition =
+              rawPosition && rawPosition !== '-' && !isNaN(Number(rawPosition)) && Number(rawPosition) > 0;
             const position = hasPosition ? Number(rawPosition) : null;
             const points = userStanding?.total_points ?? 0;
             const isFirst = position === 1;
 
-            const href = t.page_exists && t.page_url ? `/${t.page_url}` : '/dashboard/tournaments';
+            const hasPage = Boolean(t.page_exists && t.page_url);
 
-            return (
-              <Link
-                key={t.id}
-                href={href}
-                className="py-2.5 px-2 -mx-2 rounded-md hover:bg-bg-300 transition-colors flex items-center justify-between gap-3 group"
-              >
+            const content = (
+              <>
                 {/* Left: Name + Tier */}
                 <div className="flex flex-col min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs sm:text-sm font-semibold text-white group-hover:underline truncate">
-                      {t.displayed_name}
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-xs sm:text-sm font-semibold text-white truncate inline-flex items-center gap-1">
+                      <span className="truncate">{t.displayed_name}</span>
+                      {hasPage && (
+                        <ArrowUpRight className="w-3.5 h-3.5 text-text-500 group-hover:text-text-900 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
+                      )}
                     </span>
                     <TierBadge tier={t.details?.tier} />
                   </div>
@@ -77,16 +67,35 @@ export function RecentTournamentsCard({ currentUserId, tournaments }: RecentTour
                         #{position}
                       </span>
                     ) : (
-                      <span className="text-xs sm:text-sm font-semibold text-text-500">
-                        —
-                      </span>
+                      <span className="text-xs sm:text-sm font-semibold text-text-500">—</span>
                     )}
                     <span className="text-[11px] text-text-500 font-medium">
                       {t.finished ? `${points} pkt` : 'W trakcie'}
                     </span>
                   </div>
                 </div>
-              </Link>
+              </>
+            );
+
+            if (hasPage) {
+              return (
+                <Link
+                  key={t.id}
+                  href={`/${t.page_url}`}
+                  className="py-2.5 px-2.5 -mx-2.5 rounded-md hover:bg-bg-300 transition-colors flex items-center justify-between gap-3 group"
+                >
+                  {content}
+                </Link>
+              );
+            }
+
+            return (
+              <div
+                key={t.id}
+                className="py-2.5 px-2.5 -mx-2.5 flex items-center justify-between gap-3"
+              >
+                {content}
+              </div>
             );
           })}
         </div>

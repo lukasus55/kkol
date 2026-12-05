@@ -134,7 +134,7 @@ export function TriviaTab() {
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto p-4 sm:p-6 md:p-8 flex flex-col gap-6">
+    <div className="w-full max-w-5xl mx-auto px-4 sm:px-8 pt-6 pb-6 flex flex-col gap-6">
       {/* Header and Add Button */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -202,17 +202,18 @@ export function TriviaTab() {
           </p>
           {search.trim() || statusFilter !== 'all' ? (
             <Button
-              variant="secondary"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 setSearch('');
                 setStatusFilter('all');
               }}
-              className="mt-2 text-xs"
+              className="mt-2"
             >
               Wyczyść filtry
             </Button>
           ) : (
-            <Button variant="primary" onClick={handleOpenAdd} className="mt-2 text-xs">
+            <Button variant="primary" size="sm" onClick={handleOpenAdd} className="mt-2">
               Dodaj ciekawostkę
             </Button>
           )}

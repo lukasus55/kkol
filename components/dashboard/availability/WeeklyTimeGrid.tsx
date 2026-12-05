@@ -189,20 +189,21 @@ export default function WeeklyTimeGrid({
 
   return (
     <div className="flex flex-col h-full bg-bg-100 rounded-md overflow-hidden relative">
-      <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 bg-bg-200 border-b border-bg-300">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-2.5 sm:py-3 bg-bg-200 border-b border-bg-300">
         <div>{headerLeft}</div>
         <div className="flex items-center gap-2 sm:gap-4">
           {!readOnly && (
             <Button
               variant="primary"
+              size="sm"
               onClick={() => {
                 const day = typeof selectedMobileDay === 'number' ? selectedMobileDay : 0;
                 setAddModalInitial({ dayIndex: day, startHour: 16, endHour: 18 });
                 setIsAddModalOpen(true);
               }}
-              className="hidden md:inline-flex text-sm py-1.5 px-3 gap-1.5"
+              className="hidden md:inline-flex"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-3.5 h-3.5" />
               <span>Dodaj blok</span>
             </Button>
           )}

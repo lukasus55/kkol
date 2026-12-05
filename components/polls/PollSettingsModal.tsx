@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { X, Settings, AlertCircle, Plus, Trash2 } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Button } from '../ui/Button';
+import { Input } from '../ui/Input';
 import { useRouter } from 'next/navigation';
 import { useToast } from '../ui/ToastProvider';
 import { ConfirmationPopup } from '../ui/ConfirmationPopup';
@@ -146,13 +147,13 @@ export default function PollSettingsModal({ poll, pollDefaultOptions = [], isOpe
                 </div>
             }
             footer={
-                <div className="flex justify-end gap-3 w-full">
-                    <Button variant="secondary" onClick={onClose}>Anuluj</Button>
-                    <Button variant="primary" onClick={handleSave} isLoading={loading}>Zapisz Zmiany</Button>
+                <div className="flex justify-end gap-2.5 w-full">
+                    <Button variant="outline" onClick={onClose}>Anuluj</Button>
+                    <Button variant="primary" onClick={handleSave} isLoading={loading}>Zapisz zmiany</Button>
                 </div>
             }
         >
-            <div className="flex flex-col gap-5 py-2">
+            <div className="flex flex-col gap-5">
                 {error && (
                     <div className="p-3 rounded-md bg-danger-500/10 border border-danger-500 text-danger-500 text-sm flex items-center gap-2">
                         <AlertCircle className="w-4 h-4 shrink-0" />
@@ -160,40 +161,31 @@ export default function PollSettingsModal({ poll, pollDefaultOptions = [], isOpe
                     </div>
                 )}
 
-                <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-semibold text-text-700">Nazwa ankiety</label>
-                    <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className="input_base py-2.5 cursor-text"
-                        placeholder="Wprowadź nazwę ankiety..."
+                <Input
+                    label="Nazwa ankiety"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Wprowadź nazwę ankiety..."
+                />
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Input
+                        label="Początek"
+                        type="datetime-local"
+                        value={startDate}
+                        onChange={(e) => setStartDate(e.target.value)}
+                    />
+                    <Input
+                        label="Koniec"
+                        type="datetime-local"
+                        value={endDate}
+                        onChange={(e) => setEndDate(e.target.value)}
                     />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                    <div className="flex flex-col gap-1.5">
-                        <label className="text-sm font-semibold text-text-700">Początek</label>
-                        <input
-                            type="datetime-local"
-                            value={startDate}
-                            onChange={(e) => setStartDate(e.target.value)}
-                            className="input_base py-2.5 cursor-text"
-                        />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                        <label className="text-sm font-semibold text-text-700">Koniec</label>
-                        <input
-                            type="datetime-local"
-                            value={endDate}
-                            onChange={(e) => setEndDate(e.target.value)}
-                            className="input_base py-2.5 cursor-text"
-                        />
-                    </div>
-                </div>
-
                 <div className="flex flex-col gap-2">
-                    <label className="text-sm font-semibold text-text-700">Uczestnicy mogą:</label>
+                    <label className="text-[13px] font-normal text-text-700">Uczestnicy mogą:</label>
                     <div className="flex flex-col gap-2">
                         {[
                             { val: 1, label: 'I - odpowiadać na pytania' },
@@ -215,29 +207,28 @@ export default function PollSettingsModal({ poll, pollDefaultOptions = [], isOpe
                     <p className="text-xs text-text-500 mt-1">Poziom dostępu definiuje do jakich akcji mają dostęp uczestnicy turnieju (z wykluczeniem organizatorów, którzy mogą wszystko).</p>
                 </div>
 
-                <hr className="border-bg-300 my-2" />
-
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 pt-2">
                     <div className="flex items-center justify-between">
-                        <label className="text-sm font-semibold text-text-700">Domyślne opcje odpowiedzi</label>
-                        <button
+                        <label className="text-[13px] font-normal text-text-700">Domyślne opcje odpowiedzi</label>
+                        <Button
                             type="button"
+                            variant="ghost"
+                            size="sm"
                             onClick={() => setDefaultOptions(prev => [...prev, { id: `temp-${Date.now()}`, name: '' }])}
-                            className="text-xs flex items-center gap-1 font-medium text-accent-500 hover:text-accent-600 transition-colors"
                         >
                             <Plus className="w-3.5 h-3.5" /> Dodaj opcję
-                        </button>
+                        </Button>
                     </div>
 
                     {defaultOptions.length === 0 ? (
-                        <div className="text-sm text-text-500 italic py-2 text-center bg-bg-100 rounded-md border border-dashed border-bg-300">
+                        <div className="text-sm text-text-500 italic py-2 text-center bg-bg-200 rounded-md">
                             Brak domyślnych opcji.
                         </div>
                     ) : (
                         <div className="flex flex-col gap-2 max-h-[160px] overflow-y-auto pr-1">
                             {defaultOptions.map((opt, idx) => (
                                 <div key={opt.id || idx} className="flex items-center gap-2">
-                                    <input
+                                    <Input
                                         type="text"
                                         value={opt.name}
                                         onChange={(e) => {
@@ -245,42 +236,37 @@ export default function PollSettingsModal({ poll, pollDefaultOptions = [], isOpe
                                             newOpts[idx] = { ...newOpts[idx], name: e.target.value };
                                             setDefaultOptions(newOpts);
                                         }}
-                                        className="input_base py-2 flex-1 text-sm"
                                         placeholder={`Opcja ${idx + 1}`}
                                     />
-                                    <button
+                                    <Button
                                         type="button"
+                                        variant="ghost"
+                                        size="icon"
                                         onClick={() => {
                                             const newOpts = [...defaultOptions];
                                             newOpts.splice(idx, 1);
                                             setDefaultOptions(newOpts);
                                         }}
-                                        className="p-2 text-text-400 hover:text-danger-500 hover:bg-danger-500/10 rounded-md transition-colors"
                                     >
                                         <Trash2 className="w-4 h-4" />
-                                    </button>
+                                    </Button>
                                 </div>
                             ))}
                         </div>
                     )}
                     <p className="text-xs text-text-500 mt-1">Te opcje będą automatycznie dodawane jako szablon przy każdym nowym pytaniu.</p>
                     {/* DANGER ZONE */}
-                    <div className="mt-4 pt-4 border-t border-bg-300">
-                        <h4 className="text-sm font-bold text-danger-500 mb-3">Strefa Niebezpieczna</h4>
-                        <div className="flex items-center justify-between gap-4 p-4 bg-red-500/10 rounded-md border border-red-500/30">
-                            <div className="flex flex-col gap-1 pr-4">
-                                <span className="text-sm font-bold text-text-900">Usuń tę ankietę</span>
-                                <p className="text-xs text-text-500">Usunięcie ankiety jest nieodwracalne. Wszystkie pytania i głosy zostaną utracone.</p>
-                            </div>
-                            <Button 
-                                type="button" 
-                                variant="danger" 
-                                className="w-fit shrink-0 shadow-sm"
-                                onClick={() => setIsDeleteOpen(true)}
-                            >
-                                Usuń ankietę
-                            </Button>
-                        </div>
+                    <div className="mt-3 p-4 border border-red-900/50 bg-red-950/20 rounded-md">
+                        <h4 className="text-sm text-red-400 font-semibold mb-1.5">Strefa Niebezpieczna</h4>
+                        <p className="text-xs text-text-700 mb-3">Usunięcie ankiety jest nieodwracalne. Wszystkie pytania i głosy zostaną utracone.</p>
+                        <Button
+                            type="button"
+                            variant="danger"
+                            className="w-full"
+                            onClick={() => setIsDeleteOpen(true)}
+                        >
+                            Usuń ankietę
+                        </Button>
                     </div>
                 </div>
             </div>
@@ -291,6 +277,7 @@ export default function PollSettingsModal({ poll, pollDefaultOptions = [], isOpe
             title="Usuń ankietę"
             message={`Czy na pewno chcesz usunąć ankietę "${poll?.name}"? Ta operacja jest nieodwracalna i usunie wszystkie głosy.`}
             confirmText="Tak, usuń ankietę"
+            confirmVariant="danger"
             cancelText="Anuluj"
             onConfirm={handleDelete}
             onClose={() => setIsDeleteOpen(false)}

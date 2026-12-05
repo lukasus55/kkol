@@ -130,7 +130,7 @@ export function VideoControlsBar({
         <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={onTogglePlay}
             aria-label={isPlaying ? 'Wstrzymaj (K)' : 'Odtwórz (K)'}
             className="!border-0 !bg-transparent hover:!bg-white/15 !text-white !px-2 !py-1.5 min-h-[36px] min-w-[36px]"
@@ -144,7 +144,7 @@ export function VideoControlsBar({
 
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={() => onSeekDelta(-10)}
             aria-label="Cofnij o 10 sekund (J)"
             className="!border-0 !bg-transparent hover:!bg-white/15 !text-white !px-2 !py-1.5 min-h-[36px] gap-1 text-xs font-semibold tabular-nums"
@@ -155,7 +155,7 @@ export function VideoControlsBar({
 
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={() => onSeekDelta(10)}
             aria-label="Przewiń do przodu o 10 sekund (L)"
             className="!border-0 !bg-transparent hover:!bg-white/15 !text-white !px-2 !py-1.5 min-h-[36px] gap-1 text-xs font-semibold tabular-nums"
@@ -166,7 +166,7 @@ export function VideoControlsBar({
 
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={onToggleMute}
             aria-label={isMuted ? 'Włącz dźwięk (M)' : 'Wycisz (M)'}
             className="!border-0 !bg-transparent hover:!bg-white/15 !text-white !px-2 !py-1.5 min-h-[36px] min-w-[36px]"
@@ -186,7 +186,7 @@ export function VideoControlsBar({
         <div className="flex items-center gap-1">
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={onToggleChapters}
             aria-label={chaptersExpanded ? 'Ukryj rozdziały' : 'Pokaż rozdziały'}
             aria-expanded={chaptersExpanded}
@@ -198,7 +198,7 @@ export function VideoControlsBar({
 
           <Button
             type="button"
-            variant="tertiary"
+            variant="ghost"
             onClick={onToggleFullscreen}
             aria-label={isFullscreen ? 'Wyjdź z pełnego ekranu (F)' : 'Pełny ekran (F)'}
             className="!border-0 !bg-transparent hover:!bg-white/15 !text-white !px-2 !py-1.5 min-h-[36px] min-w-[36px]"

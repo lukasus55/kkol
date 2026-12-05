@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { BarChart2, Users, Loader2, Trophy, List } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { Tooltip } from '../ui/Tooltip';
+import { SegmentedTabs } from '../ui/SegmentedTabs';
 
 interface PollResultsTabProps {
     pollId: string;
@@ -169,22 +170,16 @@ export default function PollResultsTab({ pollId, questions, labels, filterQuery,
 
             {/* VIEW TOGGLE */}
             {canShowRanking && (
-                <div className="flex items-center bg-bg-200 rounded-md p-1 self-start">
-                    <button
-                        onClick={() => setView('standard')}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${view === 'standard' ? 'bg-bg-100 text-text-900 border border-bg-300' : 'text-text-500 hover:text-text-800 border border-transparent'}`}
-                    >
-                        <List className="w-4 h-4" />
-                        Standardowy
-                    </button>
-                    <button
-                        onClick={() => setView('ranking')}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${view === 'ranking' ? 'bg-bg-100 text-text-900 border border-bg-300' : 'text-text-500 hover:text-text-800 border border-transparent'}`}
-                    >
-                        <Trophy className="w-4 h-4" />
-                        Ranking Ocen
-                    </button>
-                </div>
+                <SegmentedTabs
+                    value={view}
+                    onChange={setView}
+                    surface="card"
+                    className="self-start"
+                    items={[
+                        { id: 'standard', label: 'Standardowy', icon: <List className="w-3.5 h-3.5" /> },
+                        { id: 'ranking', label: 'Ranking Ocen', icon: <Trophy className="w-3.5 h-3.5" /> },
+                    ]}
+                />
             )}
 
             {/* RANKING VIEW */}

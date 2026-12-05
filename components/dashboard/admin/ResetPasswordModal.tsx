@@ -74,7 +74,7 @@ export function ResetPasswordModal({ user, isOpen, onClose, onSuccess }: ResetPa
       maxWidth="max-w-md"
       height="h-auto"
     >
-      <form onSubmit={handleSubmit} className="p-4 sm:p-6 flex flex-col gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {error && (
           <div className="bg-red-500/10 border border-red-500/30 text-danger-500 text-xs p-3 rounded-md">
             {error}
@@ -100,7 +100,8 @@ export function ResetPasswordModal({ user, isOpen, onClose, onSuccess }: ResetPa
           <Button
             type="button"
             variant="secondary"
-            className="text-xs self-start flex items-center gap-1.5 py-1 px-2.5"
+            size="sm"
+            className="self-start"
             onClick={handleGeneratePassword}
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -108,8 +109,8 @@ export function ResetPasswordModal({ user, isOpen, onClose, onSuccess }: ResetPa
           </Button>
         </div>
 
-        <div className="flex items-center justify-end gap-2 pt-4 border-t border-bg-300 mt-2">
-          <Button type="button" variant="secondary" onClick={onClose} disabled={loading}>
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-bg-300 mt-1">
+          <Button type="button" variant="outline" onClick={onClose} disabled={loading}>
             Anuluj
           </Button>
           <Button type="submit" variant="primary" isLoading={loading}>

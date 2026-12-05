@@ -169,7 +169,7 @@ export function UsersManagementTab() {
   };
 
   return (
-    <div className="p-4 sm:p-6 md:p-8 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+    <div className="px-4 sm:px-8 pt-6 pb-6 flex flex-col gap-6 max-w-7xl mx-auto w-full">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

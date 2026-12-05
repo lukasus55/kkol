@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Input } from '../../ui/Input';
 import { Button } from '../../ui/Button';
-import { ClipboardCheck, ClipboardX, Shield, UserMinus, ArrowUp, ArrowDown } from 'lucide-react';
+import { ClipboardCheck, ClipboardX, ShieldPlus, ShieldMinus, UserMinus } from 'lucide-react';
 import { PlayerSearchBar } from '../../ui/PlayerSearchBar';
 import { Tooltip } from '../../ui/Tooltip';
 import { NumberInput } from '../../ui/NumberInput';
@@ -27,10 +27,15 @@ export function TournamentPlayersTab({ players, setPlayers, isOwner, currentUser
   };
 
   return (
-    <div className="flex flex-col gap-6 w-full h-full">
+    <div className="flex flex-col gap-4 w-full h-full">
 
-      <div className="flex items-center gap-3">
-        <PlayerSearchBar onSelect={onAddPlayer} />
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex-1 min-w-0 max-w-sm">
+          <PlayerSearchBar onSelect={onAddPlayer} />
+        </div>
+        <span className="text-xs font-medium text-text-500 shrink-0">
+          {players.length} uczestników
+        </span>
       </div>
 
       <div className="rounded-md bg-bg-100 overflow-x-auto flex-1 custom-scrollbar">
@@ -86,34 +91,32 @@ export function TournamentPlayersTab({ players, setPlayers, isOwner, currentUser
 
                       <div className="w-8 flex justify-center">
                         <Tooltip content={p.attended ? "Oznacz jako nieobecnego" : "Oznacz jako obecnego"}>
-                          <button
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => onAttendanceChange(p.id)}
-                            className={`p-1.5 rounded transition-colors ${p.attended ? 'text-red-500 hover:bg-red-500/10' : 'text-green-500 hover:bg-green-500/10'}`}
                           >
-                            {p.attended ? <ClipboardX className="w-5 h-5" /> : <ClipboardCheck className="w-5 h-5" />}
-                          </button>
+                            {p.attended ? <ClipboardX className="w-4 h-4" /> : <ClipboardCheck className="w-4 h-4" />}
+                          </Button>
                         </Tooltip>
                       </div>
 
                       <div className="w-8 flex justify-center">
                         {isOwner && p.organizer_role !== 'owner' && (
                           <Tooltip content={p.organizer_role === 'manager' ? "Zdegraduj managera" : "Awansuj na managera"}>
-                            <button
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
                               onClick={() => onRoleChange(p.id, p.organizer_role)}
-                              className="p-1.5 rounded transition-colors hover:bg-bg-300"
                             >
                               {p.organizer_role === 'manager' ? (
-                                <div className="relative text-orange-400">
-                                  <Shield className="w-5 h-5" />
-                                  <ArrowDown className="w-3 h-3 absolute -bottom-1 -right-1 text-orange-300 bg-bg-100 rounded-full" strokeWidth={3} />
-                                </div>
+                                <ShieldMinus className="w-4 h-4" />
                               ) : (
-                                <div className="relative text-blue-400">
-                                  <Shield className="w-5 h-5" />
-                                  <ArrowUp className="w-3 h-3 absolute -bottom-1 -right-1 text-blue-300 bg-bg-100 rounded-full" strokeWidth={3} />
-                                </div>
+                                <ShieldPlus className="w-4 h-4" />
                               )}
-                            </button>
+                            </Button>
                           </Tooltip>
                         )}
                       </div>
@@ -121,12 +124,14 @@ export function TournamentPlayersTab({ players, setPlayers, isOwner, currentUser
                       <div className="w-8 flex justify-center">
                         {(isOwner || (p.organizer_role !== 'owner' && p.organizer_role !== 'manager')) && p.id !== currentUserId && (
                           <Tooltip content="Wyrzuć gracza z turnieju">
-                            <button
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
                               onClick={() => onKick(p.id)}
-                              className="p-1.5 rounded transition-colors text-red-500 hover:bg-red-500/10"
                             >
-                              <UserMinus className="w-5 h-5" />
-                            </button>
+                              <UserMinus className="w-4 h-4" />
+                            </Button>
                           </Tooltip>
                         )}
                       </div>

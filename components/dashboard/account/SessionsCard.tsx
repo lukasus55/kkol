@@ -100,9 +100,9 @@ export default function SessionsCard() {
         {otherSessionsCount > 0 && (
           <Button
             variant="secondary"
+            size="sm"
             onClick={() => setConfirmRevokeOthers(true)}
             disabled={actionLoading}
-            className="text-xs py-1.5 px-3"
           >
             Wyloguj pozostałe urządzenia ({otherSessionsCount})
           </Button>

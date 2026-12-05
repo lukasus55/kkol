@@ -1,17 +1,14 @@
 'use client';
 
 import React from 'react';
-import { Trophy, Award, Flag } from 'lucide-react';
-import { SummaryStats } from './types';
+import { LiveAvailabilityInfo, getStatusDetails } from './availabilityHelper';
 
 interface PlayerHeaderCardProps {
   user: any;
-  rank: number | null;
-  totalPoints: string | null;
-  stats: SummaryStats;
+  statusInfo: LiveAvailabilityInfo;
 }
 
-export function PlayerHeaderCard({ user, rank, totalPoints, stats }: PlayerHeaderCardProps) {
+export function PlayerHeaderCard({ user, statusInfo }: PlayerHeaderCardProps) {
   const pfpSrc = user?.pfp_base64
     ? `data:image/webp;base64,${user.pfp_base64}`
     : '/img/default_pfp.webp';
@@ -19,11 +16,13 @@ export function PlayerHeaderCard({ user, rank, totalPoints, stats }: PlayerHeade
   const roleLabels: Record<string, string> = {
     admin: 'Administrator',
     organizer: 'Organizator',
-    player: 'Gracz'
+    player: 'Gracz',
   };
 
+  const myStatusDetails = getStatusDetails(statusInfo.status);
+
   return (
-    <div className="w-full bg-bg-200 rounded-md p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="w-full bg-bg-200 rounded-md p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       {/* User profile info */}
       <div className="flex items-center gap-3.5 min-w-0">
         <img
@@ -46,26 +45,18 @@ export function PlayerHeaderCard({ user, rank, totalPoints, stats }: PlayerHeade
         </div>
       </div>
 
-      {/* Quick stats pills */}
-      <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs">
-          <Award className="w-3.5 h-3.5 text-text-500 shrink-0" />
-          <span className="text-text-500">Rank:</span>
-          <span className="font-bold text-white">{rank ? `#${rank}` : '-'}</span>
-          {totalPoints && <span className="text-text-500 font-medium">({totalPoints} pkt)</span>}
-        </div>
-
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs">
-          <Trophy className="w-3.5 h-3.5 text-text-500 shrink-0" />
-          <span className="text-text-500">Wygrane:</span>
-          <span className="font-bold text-white">{stats.wins}</span>
-        </div>
-
-        <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs">
-          <Flag className="w-3.5 h-3.5 text-text-500 shrink-0" />
-          <span className="text-text-500">Rozegrane:</span>
-          <span className="font-bold text-white">{stats.totalPlayed}</span>
-        </div>
+      {/* Raw Availability Status */}
+      <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
+        <span className={`w-2 h-2 rounded-full shrink-0 ${myStatusDetails.dotClass}`} />
+        <span className={`text-sm ${myStatusDetails.textClass}`}>
+          {myStatusDetails.label}
+        </span>
+        {statusInfo.until && (
+          <span className="text-xs text-text-500">do {statusInfo.until}</span>
+        )}
+        {!statusInfo.until && statusInfo.nextStart && (
+          <span className="text-xs text-text-500">od {statusInfo.nextStart}</span>
+        )}
       </div>
     </div>
   );
