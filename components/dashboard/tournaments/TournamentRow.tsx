@@ -108,8 +108,6 @@ export function TournamentRow({ tournament, userRole, canManage, onRefresh }: To
 
           <ActionMenu
             ariaLabel="Opcje turnieju"
-            preferredVertical="bottom"
-            preferredHorizontal="right"
             items={[
               {
                 id: 'edit',

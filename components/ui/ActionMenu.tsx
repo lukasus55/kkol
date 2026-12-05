@@ -27,18 +27,12 @@ export function ActionMenu({
   items,
   trigger,
   ariaLabel = 'Więcej opcji',
-  preferredVertical = 'bottom',
-  preferredHorizontal = 'right',
+  preferredVertical = 'top',
+  preferredHorizontal = 'left',
 }: ActionMenuProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [menuStyle, setMenuStyle] = useState<React.CSSProperties>({
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    visibility: 'hidden',
-  });
-
+  const initialCoordsRef = useRef<{ top: number; left: number } | null>(null);
   const triggerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -48,68 +42,74 @@ export function ActionMenu({
     setMounted(true);
   }, []);
 
-  const updatePosition = useCallback(() => {
-    if (!triggerRef.current || !menuRef.current) return;
+  const computeCoords = useCallback(
+    (menuWidth: number, menuHeight: number) => {
+      if (!triggerRef.current) return null;
 
-    const triggerRect = triggerRef.current.getBoundingClientRect();
-    const menuRect = menuRef.current.getBoundingClientRect();
+      const triggerRect = triggerRef.current.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const pad = 8;
+      const topSafe = triggerRect.top >= 64 ? 72 : pad;
+      const offset = 6;
 
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const pad = 8;
-    const offset = 6;
-
-    const menuWidth = menuRect.width || 200;
-    const menuHeight = menuRect.height || 100;
-
-    // Horizontal positioning with automatic edge flip & clamp
-    let left: number;
-    if (preferredHorizontal === 'left') {
-      left = triggerRect.left;
-      if (left + menuWidth > vw - pad) {
-        left = triggerRect.right - menuWidth;
-      }
-    } else {
-      left = triggerRect.right - menuWidth;
-      if (left < pad) {
+      // Horizontal: default East (expand rightward from trigger.left), flip West if overflowing right edge
+      let left: number;
+      if (preferredHorizontal === 'left') {
         left = triggerRect.left;
-      }
-    }
-    left = Math.max(pad, Math.min(left, vw - pad - menuWidth));
-
-    // Vertical positioning with automatic flip if preferred side overflows
-    const spaceAbove = triggerRect.top - pad;
-    const spaceBelow = vh - pad - triggerRect.bottom;
-
-    let top: number;
-    if (preferredVertical === 'top') {
-      if (spaceAbove >= menuHeight + offset || spaceAbove >= spaceBelow) {
-        top = triggerRect.top - menuHeight - offset;
+        if (left + menuWidth > vw - pad) {
+          left = triggerRect.right - menuWidth;
+        }
       } else {
-        top = triggerRect.bottom + offset;
+        left = triggerRect.right - menuWidth;
+        if (left < pad) {
+          left = triggerRect.left;
+        }
       }
-    } else {
-      if (spaceBelow >= menuHeight + offset || spaceBelow >= spaceAbove) {
-        top = triggerRect.bottom + offset;
-      } else {
-        top = triggerRect.top - menuHeight - offset;
-      }
-    }
-    top = Math.max(pad, Math.min(top, vh - pad - menuHeight));
+      left = Math.max(pad, Math.min(left, vw - pad - menuWidth));
 
-    setMenuStyle({
-      position: 'fixed',
-      top: `${Math.round(top)}px`,
-      left: `${Math.round(left)}px`,
-      visibility: 'visible',
-      zIndex: 200,
-    });
-  }, [preferredHorizontal, preferredVertical]);
+      // Vertical: default North (above trigger), flip South if overflowing top safe area
+      const spaceAbove = triggerRect.top - topSafe;
+      const spaceBelow = vh - pad - triggerRect.bottom;
+
+      let top: number;
+      if (preferredVertical === 'top') {
+        if (spaceAbove >= menuHeight + offset || spaceAbove >= spaceBelow) {
+          top = triggerRect.top - menuHeight - offset;
+        } else {
+          top = triggerRect.bottom + offset;
+        }
+      } else {
+        if (spaceBelow >= menuHeight + offset || spaceBelow >= spaceAbove) {
+          top = triggerRect.bottom + offset;
+        } else {
+          top = triggerRect.top - menuHeight - offset;
+        }
+      }
+      top = Math.max(pad, Math.min(top, vh - pad - menuHeight));
+
+      return { top: Math.round(top), left: Math.round(left) };
+    },
+    [preferredHorizontal, preferredVertical]
+  );
+
+  const applyPosition = useCallback(() => {
+    const el = menuRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const coords = computeCoords(rect.width || 200, rect.height || 100);
+    if (!coords) return;
+
+    el.style.top = `${coords.top}px`;
+    el.style.left = `${coords.left}px`;
+    el.style.visibility = 'visible';
+    el.style.opacity = '1';
+  }, [computeCoords]);
 
   useLayoutEffect(() => {
     if (!open) return;
-    updatePosition();
-  }, [open, updatePosition, visibleItems.length]);
+    applyPosition();
+  }, [open, applyPosition, visibleItems.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -121,7 +121,7 @@ export function ActionMenu({
       }
     };
 
-    const handleReposition = () => updatePosition();
+    const handleReposition = () => applyPosition();
 
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('resize', handleReposition);
@@ -132,14 +132,20 @@ export function ActionMenu({
       window.removeEventListener('resize', handleReposition);
       window.removeEventListener('scroll', handleReposition, true);
     };
-  }, [open, updatePosition]);
+  }, [open, applyPosition]);
 
   if (visibleItems.length === 0) return null;
 
   const toggleMenu = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!open) {
+      const estHeight = visibleItems.length * 36 + 12;
+      initialCoordsRef.current = computeCoords(200, estHeight);
+    }
     setOpen((prev) => !prev);
   };
+
+  const initialCoords = initialCoordsRef.current;
 
   return (
     <div ref={triggerRef} className="inline-flex items-center" onClick={(e) => e.stopPropagation()}>
@@ -173,10 +179,19 @@ export function ActionMenu({
             />
             <div
               ref={menuRef}
-              style={menuStyle}
+              style={{
+                position: 'fixed',
+                top: initialCoords ? `${initialCoords.top}px` : '-9999px',
+                left: initialCoords ? `${initialCoords.left}px` : '-9999px',
+                visibility: 'hidden',
+                opacity: 0,
+                zIndex: 200,
+                transitionProperty: 'opacity',
+                transitionDuration: '120ms',
+              }}
               role="menu"
               onClick={(e) => e.stopPropagation()}
-              className="min-w-[12.5rem] w-max max-w-[calc(100vw-16px)] bg-bg-100 border border-bg-300 rounded-md p-1 flex flex-col gap-0.5 animate-in fade-in duration-150"
+              className="min-w-[12.5rem] w-max max-w-[calc(100vw-16px)] bg-bg-100 border border-bg-300 rounded-md p-1 flex flex-col gap-0.5"
             >
               {visibleItems.map((item) => {
                 const isDanger = item.variant === 'danger';
