@@ -47,6 +47,10 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     order: 1,
     available: false,
     tagline: 'Turniej dwuczęściowy (zdalnie i stacjonarnie)',
+    heroImage: {
+      src: '/img/2027/games/chess/thumbnail.jpg',
+      alt: 'Szachownica i figury szachowe',
+    },
   },
   {
     slug: 'worms-wmd',
@@ -54,6 +58,10 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     order: 2,
     available: false,
     tagline: 'Szczegóły w przygotowaniu',
+    heroImage: {
+      src: '/img/2027/games/worms/thumbnail.jpg',
+      alt: 'Grafika gry Worms W.M.D',
+    },
   },
   {
     slug: 'monopoly-f1',
@@ -433,6 +441,10 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     order: 4,
     available: false,
     tagline: 'Mecze tematyczne z kołem fortuny',
+    heroImage: {
+      src: '/img/2027/games/skribblio/thumbnail.jpg',
+      alt: 'Grafika gry Skribbl.io',
+    },
   },
   {
     slug: 'kinect-adventures',
@@ -440,6 +452,10 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     order: 5,
     available: false,
     tagline: 'Szczegóły w przygotowaniu',
+    heroImage: {
+      src: '/img/2027/games/adventures/thumbnail.jpg',
+      alt: 'Grafika gry Kinect Adventures',
+    },
   },
   {
     slug: 'uno',
