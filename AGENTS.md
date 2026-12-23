@@ -1,62 +1,32 @@
-# Karwińska Olimpiada - AI Agents Guidelines
+# Karwińska Olimpiada - AI Agent Guidelines
 
-## 1. ABSOLUTELY CRITICAL: Use Existing Shared UI Components
-**DO NOT CREATE RAW HTML ELEMENTS** (like raw `<button>`, `<input>`, native `alert()` or `confirm()`) unless absolutely necessary and no equivalent component exists.
+This document defines the engineering workflow and coding standards for AI agents working in this repository.
 
-Whenever you add or modify a view, you **MUST FIRST check the `components/ui/` directory** for reusable components. We already have robust, styled abstractions that you **MUST use**, including but not limited to:
-- **Buttons** (`Button.tsx` for all actions. DO NOT use raw `<button>`)
-- **Confirmation Dialogs** (`ConfirmationPopup.tsx` - DO NOT use browser native `confirm()`)
-- **Modals / Popups** (`Modal.tsx` for general popups)
-- **Inputs** (`Input.tsx` for text/passwords)
-- **Selects** (`Select.tsx` for dropdowns)
-- **Cards** (`Card.tsx` for layout containers)
+> **Design guidelines are split into two companion files — read both before creating or editing UI:**
+> - [DESIGN_PRINCIPLES.md](./DESIGN_PRINCIPLES.md) — general principles of good application design (copy, UI minimalism, layout, behavior, consistency).
+> - [DESIGN_KKOL.md](./DESIGN_KKOL.md) — design rules specific to Karwińska Olimpiada (shared UI components, flat styling tokens, borders, border radius, modal behavior, typography overrides).
 
-**MANDATORY RULE:** Every future AI agent is explicitly forbidden from generating new raw buttons, native alerts, or native confirmation popups if a UI component can do the job. The primary goal of this architecture is DRY (Don't Repeat Yourself) and 100% visual consistency.
+## 1. Backend Testing (TDD) and Documentation
+When editing, modifying, or creating any backend file (e.g. API endpoints in `pages/api/` or helpers in `lib/`), always follow these steps:
 
-## 2. Popup / Modal Closing Rules
-Every newly created or refactored popup/modal must adhere to the following 3 closing rules:
-1. Close via a visible button (e.g., an "X" in the corner or a "Close" button).
-2. Close by clicking outside the popup window (clicking on the darkened background/backdrop).
-3. Close by pressing the "ESC" key on the keyboard.
-*(Note: Using the existing `Modal.tsx` component usually handles these rules automatically).*
+1. **Write or update rigorous unit tests FIRST (before writing or modifying implementation code).**
+   - **Mandatory TDD:** *"If you must test a system in isolation, first write down all the ways it could fail, then write the code."* Writing tests after the fact defeats the purpose of validation.
+   - Tests live in `__tests__/api/` (or `__tests__/lib/` for backend libraries).
+   - Use `vitest` and `node-mocks-http` to simulate requests.
+   - Mock database queries with `vi.hoisted` + `vi.mock('../../db.js')`.
+   - Cover edge cases: invalid data, missing permissions, auth failures, and validation errors.
+   - **After any backend change, run `npx vitest run` to verify backend integrity.** Do **not** run Vitest for frontend-only or styling changes where no backend files were modified.
+2. **Create or update Swagger (JSDoc) documentation** at the top of every modified endpoint file (`/** @swagger ... */`). Ensure parameters, request bodies, and all returned status codes are accurately documented.
 
-## 3. Backend Testing and Documentation
-When you edit, modify, or create any backend file (e.g., API endpoints in `pages/api/`), **you must always**:
-1. **Write or update rigorous unit tests FIRST (before writing or modifying the implementation code).**
-   - **MANDATORY TDD PRINCIPLE:** Always write or update the test suite before writing the production code. *"If you must test a system in isolation, first write down all the ways it could fail, then write the code."* Writing tests after the fact defeats the purpose of rigorous validation.
-   - Tests are located in the `__tests__/api/` folder (or `__tests__/lib/` for backend libraries).
-   - Use the `vitest` environment and `node-mocks-http` to simulate requests.
-   - Remember to mock database queries (`vi.hoisted` + `vi.mock('../../db.js')`).
-   - Carefully check *edge cases* (invalid data, missing permissions, validations).
-   - **After any backend modifications, run `npx vitest run` in the terminal to verify backend integrity. DO NOT run vitest for frontend-only or UI/styling changes where no backend files were modified.**
-2. **Create or update Swagger (JSDoc) documentation** at the top of every modified endpoint file. Example: `/** @swagger ... */`. Ensure that all API endpoints have precise definitions of returned codes and parameters. Future agents MUST create and update Swagger documentation.
+## 2. Database Structure & Local Seeding
+- `types/db.ts` provides a TypeScript preview of database models, but does not capture exact constraints, foreign keys, or indexes.
+- `db/schema.sql` contains the reconstructed idempotent PostgreSQL schema (all tables used by the API).
+- `db/seed.mjs` seeds deterministic local dev data (including `kol2024`, `kol2025`, `kol2026`, `kol2027`, players, events, polls, GD levels, availability, and trivia):
+  - `npm run db:seed` — ensures schema and inserts missing seed rows idempotently.
+  - `npm run db:reset` — truncates all tables and re-seeds from scratch.
 
-## 4. Database Structure
-The `types/db.ts` file can serve as a preview of the database structure. Treat it as a useful guide, but remember that it is not a perfect reflection of the database (e.g., it doesn't contain exact information about foreign keys or constraints). You can always look at it to understand the general outline of the data models.
-
-## 5. Flat Design & Border Minimization
-The KKOL application is based on **flat design**. 
-- Avoid using deep shadows (`shadow-md`, `shadow-lg`, `shadow-xl`, etc.). Instead of shadows, use subtle differences in background shades (`bg-bg-100` vs `bg-bg-200`) to separate elements and containers from the background.
-- **Minimize the use of borders**. Whenever possible, separate sections or components using different background colors rather than adding a border. Borders (`border`, `border-bg-300`, `border-bg-400`, `border-stroke`, etc.) should only be used as a last resort when color separation is not enough or when creating form inputs.
-- **CRITICAL - Border Defaults & No Opacity Slashes on Hex Variables:**
-  - The default border color is globally configured to `var(--color-bg-300)` (`#222932` / `border-stroke`).
-  - **NEVER use opacity slash syntax on hex CSS variable colors** (e.g. `border-bg-300/60`, `bg-bg-300/40`). Because CSS variables store hex strings, Tailwind's `rgb(var(--color) / opacity)` produces invalid CSS that causes browsers to fallback `border-color` to white (`currentColor`).
-  - Always use solid color tokens: `border-bg-300`, `border-bg-400`, or `border-stroke`.
-Aim for visual minimalism without spatial effects and heavy outlines.
-
-## 6. Maximum Border Radius
-In accordance with the adopted aesthetic, avoid using large border radii (such as `rounded-lg`, `rounded-xl`, `rounded-2xl`, or `rounded-3xl`) for general containers, cards, popups, or buttons.
-The maximum value you should use for such elements is **`rounded-md`**.
-Fully rounded elements (e.g., `rounded-full` for profile pictures) are still allowed where logically justified, but do not use them for interface blocks (e.g., buttons should remain at a maximum of `rounded-md`).
-
-## 7. React File Length & Component Modularity
-Aim for clean, modular, and easy-to-maintain React components:
-- **Target (<150 lines)**: Aim to keep React component files under 150 lines. Extract subcomponents, custom hooks, helper utilities, and constants into dedicated files.
-- **Acceptable (150-300 lines)**: Files in this range are acceptable, but you must actively consider whether subcomponents, hooks, or pure helper functions can be cleanly split out.
-- **Strict Limit (>300 lines)**: Components exceeding 300 lines are an absolute last resort. Whenever a file approaches or exceeds this limit, you must refactor and decompose it into smaller, focused modules.
-
-## 8. Typography: Avoid Monospace Fonts in General UI
-**DO NOT use `font-mono` (monospace font)** for general UI elements, including scores, points, rankings, positions, usernames, badges, and status labels (e.g. `pkt`, `W trakcie`, `#1`, `@username`). Monospace styling makes numbers and ordinary text look disjointed and typewriter-like.
-Always use the default sans-serif font family across all UI components and dashboard cards. Monospace is reserved exclusively for code blocks or technical hashes if explicitly needed.
-
-
+## 3. React File Length & Component Modularity
+Keep React component files clean, focused, and easy to maintain:
+- **Target (<150 lines):** Aim to keep React component files under 150 lines. Extract subcomponents, custom hooks, helper utilities, and constants into dedicated files.
+- **Acceptable (150–300 lines):** Acceptable, but actively consider splitting out subcomponents, hooks, or pure helpers.
+- **Strict Limit (>300 lines):** Treat exceeding 300 lines as a last resort. Whenever a file approaches or exceeds this limit, refactor and decompose it into smaller, focused modules.
