@@ -15,9 +15,17 @@ interface SeasonBannerProps {
   image: string;
   winner?: SeasonWinner | null;
   isCurrent?: boolean;
+  statusLabel?: string;
 }
 
-export function SeasonBanner({ year, url, image, winner, isCurrent }: SeasonBannerProps) {
+export function SeasonBanner({
+  year,
+  url,
+  image,
+  winner,
+  isCurrent,
+  statusLabel,
+}: SeasonBannerProps) {
   return (
     <Link
       href={url}
@@ -56,7 +64,7 @@ export function SeasonBanner({ year, url, image, winner, isCurrent }: SeasonBann
             </div>
           ) : (
             <span className="text-xs sm:text-sm text-text-500 italic font-medium">
-              {isCurrent ? 'W trakcie' : 'Brak zwycięzcy'}
+              {statusLabel ?? (isCurrent ? 'W trakcie' : 'Brak zwycięzcy')}
             </span>
           )}
         </div>

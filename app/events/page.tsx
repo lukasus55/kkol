@@ -98,6 +98,14 @@ export default function EventsPage() {
           </div>
 
           <SeasonBanner
+            year="2027"
+            url="/2027"
+            image="/img/2027/games/chess/thumbnail.jpg"
+            winner={getSeasonWinner('2027')}
+            statusLabel="Jeszcze nie rozpoczęto"
+          />
+
+          <SeasonBanner
             year="2026"
             url="/2026"
             image="/img/home/events/kol2026.webp"
