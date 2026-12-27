@@ -104,7 +104,7 @@ export function SeasonStandingsTable({
         Tabela
       </h2>
 
-      <div className="bg-bg-200 rounded-md overflow-hidden">
+      <div className="bg-bg-200 rounded-sm overflow-hidden">
         <div className="w-full overflow-x-auto">
           <table className="w-full text-left text-sm border-collapse">
             <thead>
@@ -126,7 +126,7 @@ export function SeasonStandingsTable({
                         aria-label={`${entry.game.name} — przejdź do szczegółów`}
                         onMouseEnter={() => onSelectGame(idx)}
                         onFocus={() => onSelectGame(idx)}
-                        className={`inline-flex items-center justify-center h-9 w-9 rounded-md transition-colors hover:bg-bg-300 hover:text-text-900 ${
+                        className={`inline-flex items-center justify-center h-9 w-9 rounded-sm transition-colors hover:bg-bg-300 hover:text-text-900 ${
                           isSelected ? 'text-text-900' : 'text-text-500'
                         }`}
                       >

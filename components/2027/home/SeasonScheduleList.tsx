@@ -34,7 +34,7 @@ export function SeasonScheduleList({
         Harmonogram
       </h2>
 
-      <ul className="bg-bg-200 rounded-md divide-y divide-bg-300 overflow-hidden">
+      <ul className="bg-bg-200 rounded-sm divide-y divide-bg-300 overflow-hidden">
         {sortedEvents.map((ev) => {
           const matchedGameIndex = games.findIndex(
             (g) => g.matchedEvent?.id === ev.id,

@@ -23,6 +23,12 @@
   color-scheme: light;
 }
 
+.season-2027 .font-2027-display,
+.season-2027 h1,
+.season-2027 h2 {
+  font-family: var(--font-2027-display), var(--font-2027), sans-serif;
+}
+
 .season-2027 ul.list-disc {
   list-style-type: disc;
 }
@@ -45,4 +51,33 @@
 .season-2027-scrollspy:not([data-jumping="true"]) a:is(:target-current, .target-current) .scrollspy-indicator,
 .season-2027-scrollspy[data-jumping="true"] a[data-active="true"] .scrollspy-indicator {
   opacity: 1;
+}
+
+@keyframes season2027-digit-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.season-2027-digit-2,
+.season-2027-digit-7 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: season2027-digit-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.season-2027-digit-7 {
+  animation-delay: 85ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-2027-digit-2,
+  .season-2027-digit-7 {
+    animation: none;
+  }
 }
