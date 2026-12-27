@@ -26,15 +26,15 @@ export function SeasonScheduleList({
   );
 
   return (
-    <section aria-labelledby="schedule-heading" className="mt-12">
+    <section aria-labelledby="schedule-heading" className="mt-10">
       <h2
         id="schedule-heading"
-        className="text-xl font-bold tracking-tight text-text-900 mb-4"
+        className="text-lg font-bold tracking-tight text-text-900 mb-2"
       >
         Harmonogram
       </h2>
 
-      <ul className="bg-bg-200 rounded-md divide-y divide-bg-300 overflow-hidden">
+      <ul className="border-t border-bg-300 divide-y divide-bg-300">
         {sortedEvents.map((ev) => {
           const matchedGameIndex = games.findIndex(
             (g) => g.matchedEvent?.id === ev.id,
@@ -42,10 +42,10 @@ export function SeasonScheduleList({
           const isInteractive = matchedGameIndex !== -1;
 
           const content = (
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
-              <div className="flex items-center gap-3 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-2 py-2.5 text-sm">
+              <div className="flex items-center gap-2.5 min-w-0">
                 <Calendar
-                  className="w-4 h-4 text-text-500 shrink-0"
+                  className="w-3.5 h-3.5 text-text-500 shrink-0"
                   aria-hidden="true"
                 />
                 <span className="font-medium text-text-900 truncate">
@@ -53,7 +53,7 @@ export function SeasonScheduleList({
                 </span>
               </div>
 
-              <span className="text-sm text-text-500 shrink-0">
+              <span className="text-xs sm:text-sm text-text-500 shrink-0">
                 {formatFullPolishDate(ev.event_date)}
               </span>
             </div>
@@ -68,7 +68,7 @@ export function SeasonScheduleList({
               <a
                 href="#konkurencje"
                 onClick={() => onSelectGame(matchedGameIndex)}
-                className="block hover:bg-bg-300 transition-colors"
+                className="block hover:bg-bg-200 transition-colors"
               >
                 {content}
               </a>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   buildEnrichedGames,
   type EnrichedSeasonGame,
@@ -9,6 +9,10 @@ import {
   type SeasonEventItem,
   type StandingEntry,
 } from '@/lib/2027/seasonData';
+import {
+  fetchSeason2027Snapshot,
+  getCachedSeason2027,
+} from '@/lib/2027/seasonCache';
 
 export interface Season2027DataState {
   loading: boolean;
@@ -20,96 +24,45 @@ export interface Season2027DataState {
   enrichedGames: EnrichedSeasonGame[];
 }
 
+const EMPTY_GAMES = buildEnrichedGames([], []);
+
 export function useSeason2027Data(): Season2027DataState {
-  const [loading, setLoading] = useState(true);
-  const [standings, setStandings] = useState<StandingEntry[]>([]);
-  const [events, setEvents] = useState<SeasonEventItem[]>([]);
-  const [eventResults, setEventResults] = useState<EventResultsGroup[]>([]);
-  const [players, setPlayers] = useState<PlayerAvatarMap>({});
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const cached = getCachedSeason2027();
+  const [loading, setLoading] = useState(!cached);
+  const [state, setState] = useState(() => ({
+    standings: cached?.standings ?? [],
+    events: cached?.events ?? [],
+    eventResults: cached?.eventResults ?? [],
+    players: cached?.players ?? {},
+    currentUserId: cached?.currentUserId ?? null,
+    enrichedGames: cached?.enrichedGames ?? EMPTY_GAMES,
+  }));
 
   useEffect(() => {
     let cancelled = false;
 
-    async function load() {
-      try {
-        const [tRes, erRes, evRes, pRes, meRes] = await Promise.all([
-          fetch('/api/tournaments?id=kol2027'),
-          fetch('/api/event_results?tournament=kol2027'),
-          fetch('/api/events?tournament=kol2027&format=list'),
-          fetch('/api/players'),
-          fetch('/api/me').catch(() => null),
-        ]);
-
-        if (cancelled) return;
-
-        const [tData, erData, evData, pData] = (await Promise.all([
-          tRes.ok ? tRes.json() : {},
-          erRes.ok ? erRes.json() : [],
-          evRes.ok ? evRes.json() : [],
-          pRes.ok ? pRes.json() : {},
-        ])) as [
-          Record<
-            string,
-            {
-              standings?: StandingEntry[];
-              details?: { displayed_date?: string };
-            }
-          >,
-          EventResultsGroup[],
-          SeasonEventItem[],
-          PlayerAvatarMap,
-        ];
-
-        if (meRes && meRes.ok) {
-          const meData = await meRes.json();
-          if (!cancelled && meData?.user?.id) {
-            setCurrentUserId(meData.user.id);
-          }
+    fetchSeason2027Snapshot()
+      .then((snapshot) => {
+        if (!cancelled) {
+          setState(snapshot);
         }
-
-        if (cancelled) return;
-
-        const tournament = tData?.kol2027;
-        if (tournament?.standings) {
-          setStandings(tournament.standings);
-        }
-        if (Array.isArray(erData)) {
-          setEventResults(erData);
-        }
-        if (Array.isArray(evData)) {
-          setEvents(evData);
-        }
-        if (pData && typeof pData === 'object') {
-          setPlayers(pData);
-        }
-      } catch (err) {
+      })
+      .catch((err) => {
         console.error('Failed to load Season 2027 data:', err);
-      } finally {
+      })
+      .finally(() => {
         if (!cancelled) {
           setLoading(false);
         }
-      }
-    }
+      });
 
-    load();
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const enrichedGames = useMemo(
-    () => buildEnrichedGames(events, eventResults),
-    [events, eventResults],
-  );
-
   return {
     loading,
-    standings,
-    events,
-    eventResults,
-    players,
-    currentUserId,
-    enrichedGames,
+    ...state,
   };
 }

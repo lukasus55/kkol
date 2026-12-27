@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import type { Season2027Game } from '@/lib/2027/games';
-import { LinkButton } from '@/components/ui/LinkButton';
+import { GameHeroResults } from './GameHeroResults';
 import { SeasonLogo2027 } from './SeasonLogo2027';
 
 interface GameUnavailableViewProps {
@@ -10,40 +9,51 @@ interface GameUnavailableViewProps {
 
 export function GameUnavailableView({ game }: GameUnavailableViewProps) {
   return (
-    <main className="w-full max-w-3xl mx-auto px-6 py-8 sm:py-12">
-      <div className="flex items-center justify-between gap-4 mb-2">
-        <Link
-          href="/2027"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-text-500 hover:text-text-900 transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900"
+    <main className="w-full max-w-5xl mx-auto px-6 py-8 sm:py-12">
+      <header className="mb-6 h-9 sm:h-12 flex items-center">
+        <nav
+          aria-label="Ścieżka nawigacji"
+          className="flex flex-nowrap items-center gap-1.5 sm:gap-2.5 min-w-0 w-full"
         >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Wszystkie gry</span>
-        </Link>
-        <SeasonLogo2027 compact />
-      </div>
+          <SeasonLogo2027 href={`/2027?game=${game.slug}`} muted compactOnMobile />
+          <ChevronRight
+            className="w-5 h-5 sm:w-7 sm:h-7 text-bg-400 shrink-0"
+            aria-hidden="true"
+          />
+          <h1
+            className="text-2xl sm:text-5xl font-bold tracking-tight text-text-900 leading-none truncate min-w-0"
+            style={{ viewTransitionName: `season2027-title-${game.slug}` }}
+          >
+            {game.name}
+          </h1>
+        </nav>
+      </header>
 
-      <section>
-        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-text-900">
-          {game.name}
-        </h1>
+      {game.heroImage && (
+        <div className="mb-10">
+          <div
+            className="relative w-full overflow-hidden rounded-sm bg-bg-200 h-60 sm:h-80 lg:h-[430px]"
+            style={{ viewTransitionName: `season2027-hero-${game.slug}` }}
+          >
+            <img
+              src={game.heroImage.src}
+              alt={game.heroImage.alt}
+              className="w-full h-full object-cover season-2027-hero-settle"
+            />
+            <GameHeroResults gameName={game.name} variant="overlay" />
+          </div>
+          <GameHeroResults gameName={game.name} variant="inline" />
+        </div>
+      )}
 
-        <p className="mt-5 text-lg font-medium text-text-700">
+      <section className="season-2027-content-enter">
+        <p className="text-lg font-medium text-text-700">
           Szczegóły tej gry są jeszcze niedostępne.
         </p>
 
         <p className="mt-2 text-sm sm:text-base text-text-500 max-w-lg leading-relaxed">
-          Zasady oraz materiał wideo dla konkurencji {game.name} pojawią się na późniejszym etapie prac nad sezonem 2027.
+          Zasady dla konkurencji {game.name} pojawią się na późniejszym etapie prac nad sezonem.
         </p>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <LinkButton
-            href="/2027"
-            variant="secondary"
-            className="!bg-zinc-900 !text-white !border-zinc-900 hover:!bg-zinc-800 px-5 py-2.5 text-sm font-semibold"
-          >
-            Wróć do listy gier
-          </LinkButton>
-        </div>
       </section>
     </main>
   );
