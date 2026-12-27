@@ -149,7 +149,7 @@ export function EventEditorModal({ isOpen, onClose, mode, initialData, onSuccess
       const res = await fetch('/api/event_delete', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id: initialData.id })
+        body: JSON.stringify({ event_id: initialData.id })
       });
 
       const data = await res.json();
