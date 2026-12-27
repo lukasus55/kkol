@@ -10,16 +10,17 @@ import {
 import type { EnrichedSeasonGame, PlayerAvatarMap } from '@/lib/2027/seasonData';
 import {
   formatFullPolishDate,
-  formatPointsValue,
   formatPolishDateTime,
 } from '@/lib/2027/seasonData';
 import { Button } from '@/components/ui/Button';
+import { GameResultsOverlay } from '@/components/2027/GameResultsOverlay';
 
 interface GamePreviewCarouselProps {
   games: EnrichedSeasonGame[];
   activeIndex: number;
   players: PlayerAvatarMap;
   onSelect: (index: number) => void;
+  animateSlide?: boolean;
 }
 
 export function GamePreviewCarousel({
@@ -27,6 +28,7 @@ export function GamePreviewCarousel({
   activeIndex,
   players,
   onSelect,
+  animateSlide = true,
 }: GamePreviewCarouselProps) {
   const handlePrev = () => {
     onSelect((activeIndex - 1 + games.length) % games.length);
@@ -58,11 +60,14 @@ export function GamePreviewCarousel({
       <div className="bg-bg-200 rounded-sm overflow-hidden">
         <div className="relative overflow-hidden">
           <div
-            className="flex transition-transform duration-300 ease-out"
+            className={`flex ${
+              animateSlide ? 'transition-transform duration-300 ease-out' : ''
+            }`}
             style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           >
-            {games.map((entry) => {
+            {games.map((entry, idx) => {
               const { game, hasResults, sortedResults } = entry;
+              const isCurrent = idx === activeIndex;
 
               return (
                 <Link
@@ -73,7 +78,14 @@ export function GamePreviewCarousel({
                   aria-label={`${game.name} — przejdź do szczegółów`}
                   className="group relative block w-full shrink-0 h-60 sm:h-80 lg:h-[430px] bg-bg-300 overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-zinc-900"
                 >
-                  <div className="w-full h-full overflow-hidden">
+                  <div
+                    className="w-full h-full overflow-hidden"
+                    style={
+                      isCurrent
+                        ? { viewTransitionName: `season2027-hero-${game.slug}` }
+                        : undefined
+                    }
+                  >
                     {game.heroImage ? (
                       <img
                         src={game.heroImage.src}
@@ -86,40 +98,11 @@ export function GamePreviewCarousel({
                   </div>
 
                   {hasResults && (
-                    <div className="hidden lg:block absolute bottom-3 right-3 w-52 bg-white/80 backdrop-blur-sm rounded-sm overflow-hidden">
-                      <div className="divide-y divide-black/10">
-                        {sortedResults.slice(0, 4).map((res) => {
-                          const player = players[res.player_id];
-                          const avatarSrc = player?.pfp_base64
-                            ? `data:image/webp;base64,${player.pfp_base64}`
-                            : '/img/default_pfp.webp';
-
-                          return (
-                            <div
-                              key={res.player_id}
-                              className="flex items-center justify-between gap-2 px-2.5 py-1.5 text-xs"
-                            >
-                              <div className="flex items-center gap-1.5 min-w-0">
-                                <span className="w-3.5 text-[11px] font-semibold text-zinc-600 text-center shrink-0">
-                                  {res.position ?? '-'}
-                                </span>
-                                <img
-                                  src={avatarSrc}
-                                  alt={res.displayed_name}
-                                  className="w-4 h-4 rounded-full object-cover shrink-0"
-                                />
-                                <span className="font-medium text-zinc-900 truncate">
-                                  {res.displayed_name}
-                                </span>
-                              </div>
-                              <span className="font-semibold text-zinc-900 shrink-0">
-                                {formatPointsValue(res.points)}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
+                    <GameResultsOverlay
+                      results={sortedResults}
+                      players={players}
+                      variant="overlay"
+                    />
                   )}
                 </Link>
               );
@@ -133,7 +116,12 @@ export function GamePreviewCarousel({
               href={`/2027/${activeEntry.game.slug}`}
               className="group min-w-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-900"
             >
-              <h2 className="inline-flex items-center gap-2 text-2xl sm:text-3xl font-bold tracking-tight text-text-900 leading-tight">
+              <h2
+                className="inline-flex items-center gap-2 text-2xl sm:text-3xl font-bold tracking-tight text-text-900 leading-tight"
+                style={{
+                  viewTransitionName: `season2027-title-${activeEntry.game.slug}`,
+                }}
+              >
                 <span>{activeEntry.game.name}</span>
                 <ArrowRight
                   className="w-5 h-5 text-text-500 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-text-900"
@@ -202,38 +190,11 @@ export function GamePreviewCarousel({
       </div>
 
       {activeEntry?.hasResults && (
-        <div className="lg:hidden mt-3 bg-bg-200 rounded-sm divide-y divide-bg-300 overflow-hidden">
-          {activeEntry.sortedResults.slice(0, 4).map((res) => {
-            const player = players[res.player_id];
-            const avatarSrc = player?.pfp_base64
-              ? `data:image/webp;base64,${player.pfp_base64}`
-              : '/img/default_pfp.webp';
-
-            return (
-              <div
-                key={res.player_id}
-                className="flex items-center justify-between gap-2 px-3 py-2 text-xs"
-              >
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-4 text-[11px] font-semibold text-text-500 text-center shrink-0">
-                    {res.position ?? '-'}
-                  </span>
-                  <img
-                    src={avatarSrc}
-                    alt={res.displayed_name}
-                    className="w-4 h-4 rounded-full object-cover shrink-0"
-                  />
-                  <span className="font-medium text-text-900 truncate">
-                    {res.displayed_name}
-                  </span>
-                </div>
-                <span className="font-semibold text-text-900 shrink-0">
-                  {formatPointsValue(res.points)} pkt
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <GameResultsOverlay
+          results={activeEntry.sortedResults}
+          players={players}
+          variant="inline"
+        />
       )}
     </div>
   );

@@ -96,150 +96,148 @@ export function SeasonStandingsTable({
   const computedRows = computeStandingsFromEvents(standings, games);
 
   return (
-    <section id="tabela" aria-labelledby="standings-heading" className="mt-12">
+    <section id="tabela" aria-labelledby="standings-heading" className="mt-10">
       <h2
         id="standings-heading"
-        className="text-xl font-bold tracking-tight text-text-900 mb-4"
+        className="text-lg font-bold tracking-tight text-text-900 mb-2"
       >
         Tabela
       </h2>
 
-      <div className="bg-bg-200 rounded-sm overflow-hidden">
-        <div className="w-full overflow-x-auto">
-          <table className="w-full text-left text-sm border-collapse">
-            <thead>
-              <tr className="border-b border-bg-300 text-xs text-text-500">
-                <th className="py-3 pl-4 pr-2 text-center w-10 font-medium">#</th>
-                <th className="py-3 px-3 font-medium">Gracz</th>
-                {games.map((entry, idx) => {
-                  const isSelected = idx === activeGameIndex;
-                  return (
-                    <th
-                      key={entry.game.slug}
-                      className={`py-2 px-1 text-center hidden md:table-cell w-14 transition-colors ${
-                        isSelected ? 'bg-bg-300 text-text-900' : ''
+      <div className="w-full overflow-x-auto">
+        <table className="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr className="border-b border-bg-300 text-xs text-text-500">
+              <th className="py-1.5 pl-2 pr-2 text-center w-8 font-medium">#</th>
+              <th className="py-1.5 px-2 font-medium">Gracz</th>
+              {games.map((entry, idx) => {
+                const isSelected = idx === activeGameIndex;
+                return (
+                  <th
+                    key={entry.game.slug}
+                    className={`py-1 px-1 text-center hidden md:table-cell w-12 transition-colors ${
+                      isSelected ? 'bg-bg-200 text-text-900' : ''
+                    }`}
+                  >
+                    <Link
+                      href={`/2027/${entry.game.slug}`}
+                      title={entry.game.name}
+                      aria-label={`${entry.game.name} — przejdź do szczegółów`}
+                      onMouseEnter={() => onSelectGame(idx)}
+                      onFocus={() => onSelectGame(idx)}
+                      className={`inline-flex items-center justify-center h-8 w-8 rounded-sm transition-colors hover:bg-bg-300 hover:text-text-900 ${
+                        isSelected ? 'text-text-900' : 'text-text-500'
                       }`}
                     >
-                      <Link
-                        href={`/2027/${entry.game.slug}`}
-                        title={entry.game.name}
-                        aria-label={`${entry.game.name} — przejdź do szczegółów`}
-                        onMouseEnter={() => onSelectGame(idx)}
-                        onFocus={() => onSelectGame(idx)}
-                        className={`inline-flex items-center justify-center h-9 w-9 rounded-sm transition-colors hover:bg-bg-300 hover:text-text-900 ${
-                          isSelected ? 'text-text-900' : 'text-text-500'
-                        }`}
-                      >
-                        <GameIcon slug={entry.game.slug} className="w-5 h-5" />
-                      </Link>
-                    </th>
-                  );
-                })}
-                <th className="py-3 pl-3 pr-5 text-right font-medium w-20">
-                  Suma
-                </th>
-              </tr>
-            </thead>
+                      <GameIcon slug={entry.game.slug} className="w-[18px] h-[18px]" />
+                    </Link>
+                  </th>
+                );
+              })}
+              <th className="py-1.5 pl-2 pr-2 text-right font-medium w-16">
+                Suma
+              </th>
+            </tr>
+          </thead>
 
-            <tbody className="divide-y divide-bg-300">
-              {loading ? (
-                Array.from({ length: 4 }).map((_, rowIdx) => (
-                  <tr key={rowIdx} className="animate-pulse">
-                    <td className="py-3.5 pl-4 pr-2 text-center">
-                      <div className="w-4 h-3.5 bg-bg-300 rounded mx-auto" />
+          <tbody>
+            {loading ? (
+              Array.from({ length: 4 }).map((_, rowIdx) => (
+                <tr key={rowIdx} className="border-b border-bg-300 animate-pulse">
+                  <td className="py-2.5 pl-2 pr-2 text-center">
+                    <div className="w-3.5 h-3 bg-bg-200 rounded-sm mx-auto" />
+                  </td>
+                  <td className="py-2.5 px-2">
+                    <div className="flex items-center gap-2">
+                      <div className="w-5 h-5 rounded-full bg-bg-200 shrink-0" />
+                      <div className="h-3 bg-bg-200 rounded-sm w-24" />
+                    </div>
+                  </td>
+                  {games.map((entry) => (
+                    <td
+                      key={entry.game.slug}
+                      className="py-2.5 px-1 hidden md:table-cell"
+                    >
+                      <div className="w-4 h-3 bg-bg-200 rounded-sm mx-auto" />
                     </td>
-                    <td className="py-3.5 px-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-6 h-6 rounded-full bg-bg-300 shrink-0" />
-                        <div className="h-3.5 bg-bg-300 rounded w-28" />
-                      </div>
-                    </td>
-                    {games.map((entry) => (
-                      <td
-                        key={entry.game.slug}
-                        className="py-3.5 px-2 hidden md:table-cell"
-                      >
-                        <div className="w-4 h-3.5 bg-bg-300 rounded mx-auto" />
-                      </td>
-                    ))}
-                    <td className="py-3.5 pl-3 pr-5 text-right">
-                      <div className="w-6 h-3.5 bg-bg-300 rounded ml-auto" />
-                    </td>
-                  </tr>
-                ))
-              ) : computedRows.length === 0 ? (
-                <tr>
-                  <td
-                    colSpan={3 + games.length}
-                    className="py-8 text-center text-sm text-text-500"
-                  >
-                    Tabela sezonu 2027 nie zawiera jeszcze wyników.
+                  ))}
+                  <td className="py-2.5 pl-2 pr-2 text-right">
+                    <div className="w-5 h-3 bg-bg-200 rounded-sm ml-auto" />
                   </td>
                 </tr>
-              ) : (
-                computedRows.map((player) => {
-                  const pData = players[player.id];
-                  const avatarSrc = pData?.pfp_base64
-                    ? `data:image/webp;base64,${pData.pfp_base64}`
-                    : '/img/default_pfp.webp';
-                  const isCurrentUser = currentUserId === player.id;
+              ))
+            ) : computedRows.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={3 + games.length}
+                  className="py-6 text-center text-sm text-text-500 border-b border-bg-300"
+                >
+                  Tabela sezonu 2027 nie zawiera jeszcze wyników.
+                </td>
+              </tr>
+            ) : (
+              computedRows.map((player) => {
+                const pData = players[player.id];
+                const avatarSrc = pData?.pfp_base64
+                  ? `data:image/webp;base64,${pData.pfp_base64}`
+                  : '/img/default_pfp.webp';
+                const isCurrentUser = currentUserId === player.id;
 
-                  return (
-                    <tr
-                      key={player.id}
-                      className={`transition-colors ${
-                        isCurrentUser ? 'bg-bg-300' : ''
-                      }`}
-                    >
-                      <td className="py-3.5 pl-4 pr-2 text-center font-semibold text-text-500">
-                        {player.computedPosition}
-                      </td>
+                return (
+                  <tr
+                    key={player.id}
+                    className={`border-b border-bg-300 transition-colors ${
+                      isCurrentUser ? 'bg-bg-200' : ''
+                    }`}
+                  >
+                    <td className="py-2.5 pl-2 pr-2 text-center text-xs font-semibold text-text-500">
+                      {player.computedPosition}
+                    </td>
 
-                      <td className="py-3.5 px-3">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <img
-                            src={avatarSrc}
-                            alt={player.displayed_name}
-                            className="w-6 h-6 rounded-full object-cover shrink-0"
-                          />
-                          <Link
-                            href={`/player/${player.id}`}
-                            className="font-medium text-text-900 hover:underline underline-offset-2 truncate"
-                          >
-                            {player.displayed_name}
-                          </Link>
-                        </div>
-                      </td>
+                    <td className="py-2.5 px-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <img
+                          src={avatarSrc}
+                          alt={player.displayed_name}
+                          className="w-5 h-5 rounded-full object-cover shrink-0"
+                        />
+                        <Link
+                          href={`/player/${player.id}`}
+                          className="font-medium text-text-900 hover:underline underline-offset-2 truncate"
+                        >
+                          {player.displayed_name}
+                        </Link>
+                      </div>
+                    </td>
 
-                      {games.map((entry, idx) => {
-                        const res = entry.matchedResults?.results.find(
-                          (r) => r.player_id === player.id,
-                        );
-                        const isSelected = idx === activeGameIndex;
-                        return (
-                          <td
-                            key={entry.game.slug}
-                            className={`py-3.5 px-2 text-center font-medium hidden md:table-cell transition-colors ${
-                              isSelected
-                                ? 'bg-bg-300 text-text-900'
-                                : 'text-text-500'
-                            }`}
-                          >
-                            {formatPointsValue(res?.points)}
-                          </td>
-                        );
-                      })}
+                    {games.map((entry, idx) => {
+                      const res = entry.matchedResults?.results.find(
+                        (r) => r.player_id === player.id,
+                      );
+                      const isSelected = idx === activeGameIndex;
+                      return (
+                        <td
+                          key={entry.game.slug}
+                          className={`py-2.5 px-1 text-center text-sm font-medium hidden md:table-cell transition-colors ${
+                            isSelected
+                              ? 'bg-bg-200 text-text-900'
+                              : 'text-text-500'
+                          }`}
+                        >
+                          {formatPointsValue(res?.points)}
+                        </td>
+                      );
+                    })}
 
-                      <td className="py-3.5 pl-3 pr-5 text-right font-bold text-text-900">
-                        {formatPointsValue(player.computedTotal)}
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+                    <td className="py-2.5 pl-2 pr-2 text-right font-bold text-text-900">
+                      {formatPointsValue(player.computedTotal)}
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
       </div>
     </section>
   );
