@@ -45,12 +45,86 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     slug: 'szachy',
     name: 'Szachy',
     order: 1,
-    available: false,
-    tagline: 'Turniej dwuczęściowy (zdalnie i stacjonarnie)',
+    available: true,
+    tagline: '',
     heroImage: {
       src: '/img/2027/games/chess/thumbnail.jpg',
       alt: 'Szachownica i figury szachowe',
     },
+    sections: [
+      {
+        id: 'format-i-punktacja',
+        title: 'Format i punktacja',
+        timestamp: '00:00',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Format dwuczęściowy',
+                text: 'Turniej szachowy składa się z dwóch niezależnych części: fazy zdalnej oraz finałowego turnieju pucharowego.',
+              },
+              {
+                label: 'Punktacja sezonowa',
+                text: 'W każdej z dwóch części przyznawane są standardowe punkty Sezonu 2027 (od 4 do 1 pkt za miejsca 1.-4.). Łącznie w szachach można zdobyć do 8 pkt.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'czesc-1-zdalna',
+        title: 'Część 1 - Zdalnie',
+        timestamp: '00:30',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Sesja 1',
+                text: 'Faza kołowa („każdy z każdym”) rozgrywana tempem 10+5 (10 minut na zawodnika + 5 sekund bonusu za każdy ruch).',
+              },
+              {
+                label: 'Sesja 2',
+                text: 'Faza kołowa - rewanże ze zamianą kolorów bierek, rozgrywana tempem 10+5.',
+              },
+              {
+                label: 'Rozstrzygnięcie Części 1',
+                text: 'Łączne wyniki po obu sesjach tworzą klasyfikację końcową Części 1 (przyznawane są punkty 4-1 pkt) oraz ustalają rozstawienie w Części 2.',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'czesc-2-final',
+        title: 'Część 2 - Finał',
+        timestamp: '01:00',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Druga część turnieju odbywa się w miarę możliwości stacjonarnie i rozgrywana jest w systemie pucharowym.',
+          },
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Półfinały',
+                text: 'Pary półfinałowe tworzone są na podstawie rozstawienia z Części 1: 1. miejsce vs 4. miejsce oraz 2. miejsce vs 3. miejsce.',
+              },
+              {
+                label: 'Mecz o 3. miejsce i Finał',
+                text: 'Zwycięzcy półfinałów grają o 1. miejsce w Finale, a przegrani mierzą się w meczu o 3. miejsce. Obie fazy rozgrywane są tempem 15+5.',
+              },
+              {
+                label: 'Punktacja Części 2',
+                text: 'Za miejsca końcowe w Części 2 punkty do tabeli sezonu przyznawane są analogicznie do Części 1 (od 4 do 1 pkt).',
+              },
+            ],
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'worms-wmd',
@@ -88,7 +162,7 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
               },
               {
                 label: 'Punktacja sezonowa',
-                text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce – 4 pkt, 4. miejsce – 1 pkt).',
+                text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce - 4 pkt, 4. miejsce - 1 pkt).',
               },
             ],
           },
@@ -355,7 +429,7 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
             items: [
               {
                 label: 'Karty Pit Stopu',
-                text: 'Każdy gracz może użyć swojej karty Pit Stopu raz na całą grę - zamiar jej użycia należy zgłosić przed rzutem kośćmi. W zależności od sumy oczek na kościach do ruchu dodaje się lub odejmuje pola wskazane na karcie (wynik 1–7: -2 pola, wynik 8–12: +3 pola). Przy wyrzuceniu F1® kask przeskakuje na następne pole F1®, a następnie przesuwa się o wartość z czerwonej kości po zastosowaniu karty Pit Stopu oraz premii z części.',
+                text: 'Każdy gracz może użyć swojej karty Pit Stopu raz na całą grę - zamiar jej użycia należy zgłosić przed rzutem kośćmi. W zależności od sumy oczek na kościach do ruchu dodaje się lub odejmuje pola wskazane na karcie (wynik 1-7: -2 pola, wynik 8-12: +3 pola). Przy wyrzuceniu F1® kask przeskakuje na następne pole F1®, a następnie przesuwa się o wartość z czerwonej kości po zastosowaniu karty Pit Stopu oraz premii z części.',
               },
               {
                 label: 'Strefa żółta',
@@ -439,12 +513,88 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
     slug: 'skribbl-io',
     name: 'Skribbl.io',
     order: 4,
-    available: false,
-    tagline: 'Mecze tematyczne z kołem fortuny',
+    available: true,
+    tagline: '',
     heroImage: {
       src: '/img/2027/games/skribblio/thumbnail.jpg',
       alt: 'Grafika gry Skribbl.io',
     },
+    sections: [
+      {
+        id: 'format-i-punktacja',
+        title: 'Format i punktacja',
+        timestamp: '00:00',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Struktura meczu',
+                text: 'Każdy mecz składa się z 5 rund: 1 rundy standardowej oraz 4 rund tematycznych wylosowanych z koła fortuny.',
+              },
+              {
+                label: 'Punktacja sezonowa',
+                text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce - 4 pkt, 4. miejsce - 1 pkt).',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'kategorie-tematyczne',
+        title: 'Kategorie tematyczne (koło fortuny)',
+        timestamp: '00:30',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Tematy 4 rund tematycznych losowane są z koła fortuny spośród następujących kategorii:',
+          },
+          {
+            type: 'list',
+            items: [
+              { text: 'Przedmioty codziennego użytku' },
+              {
+                text: 'Zawody i postacie fikcyjne (np. hydraulik, kominiarz, czarnoksiężnik, wampir)',
+              },
+              { text: 'Dyscypliny sportowe i aktywności' },
+              {
+                text: 'Popkultura (tytuły/postacie z gier wideo, filmów itp.)',
+              },
+              { text: 'Geografia' },
+              { text: 'Znane marki' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'zasady-gry',
+        title: 'Zasady działania gry',
+        timestamp: '01:00',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              {
+                label: 'Rysowanie hasła',
+                text: 'W każdej rundzie każdy z graczy rysuje po jednym haśle wybranym z dostępnych propozycji na początku swojej kolejki.',
+              },
+              {
+                label: 'Odgadywanie na czacie',
+                text: 'Pozostali gracze wpisują swoje typy na czacie. Nad polem rysowania widoczna jest długość hasła, a wraz z upływem czasu odsłaniane są pojedyncze litery jako podpowiedzi.',
+              },
+              {
+                label: 'Zakaz liter i słów na rysunku',
+                text: 'Hasło można przedstawiać wyłącznie za pomocą rysunku. Wpisywanie słów, liter czy podpowiedzi tekstowych bezpośrednio na płótnie jest niedozwolone.',
+              },
+              {
+                label: 'Naliczanie punktów',
+                text: 'Punkty zdobywają zarówno zgadujący (im szybciej padnie poprawna odpowiedź, tym więcej punktów), jak i rysujący (w zależności od tego, ilu graczy odgadnie jego hasło).',
+              },
+            ],
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'kinect-adventures',
@@ -486,7 +636,7 @@ export const SEASON_2027_GAMES: Season2027Game[] = [
               },
               {
                 label: 'Punktacja sezonowa',
-                text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce – 4 pkt, 4. miejsce – 1 pkt).',
+                text: 'Obowiązuje standardowa punktacja Sezonu 2027 - od 4 do 1 pkt zależnie od zajętego miejsca (1. miejsce - 4 pkt, 4. miejsce - 1 pkt).',
               },
               {
                 label: 'Kolejność i osoba rozpoczynająca',
